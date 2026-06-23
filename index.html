@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANAF Engineering | Design • Develop • Build</title>
+<meta name="description" content="MANAF Engineering - Premium swimming pool, water fountain, jacuzzi, steam & sauna solutions in Bangladesh.">
+<link rel="icon" href="assets/logo/favicon.png" type="image/png">
+
+<!-- Google Fonts: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+<style>
+/* ========================================
+   MANAF ENGINEERING - PREMIUM STYLESHEET
+======================================== */
+
+:root{
+  --primary:#0E73B8;
+  --primary-dark:#0a5a92;
+  --primary-light:#3a9fd8;
+  --secondary:#7BC400;
+  --secondary-dark:#639e00;
+  --dark-navy:#04142C;
+  --dark-navy-2:#0a1f3d;
+  --white:#FFFFFF;
+  --gray-50:#f8fafc;
+  --gray-100:#f1f5f9;
+  --gray-200:#e2e8f0;
+  --gray-300:#cbd5e1;
+  --gray-500:#64748b;
+  --gray-700:#334155;
+  --glass:rgba(255,255,255,.06);
+  --glass-strong:rgba(255,255,255,.1);
+  --glass-border:rgba(255,255,255,.12);
+  --shadow-sm:0 2px 8px rgba(4,20,44,.06);
+  --shadow-md:0 10px 30px rgba(4,20,44,.1);
+  --shadow-lg:0 25px 60px rgba(4,20,44,.18);
+  --shadow-glow:0 0 40px rgba(14,115,184,.35);
+  --shadow-glow-green:0 0 40px rgba(123,196,0,.35);
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+  --transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --font:'Poppins',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--dark-navy);
+  background:var(--white);
+  overflow-x:hidden;
+  font-weight:400;
+  line-height:1.7;
+}
+body.no-scroll{overflow:hidden}
+
+h1,h2,h3,h4,h5,h6{font-family:var(--font);font-weight:700;line-height:1.2;color:var(--dark-navy)}
+p{color:var(--gray-700)}
+a{text-decoration:none;color:inherit;transition:var(--transition)}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+::selection{background:var(--secondary);color:var(--dark-navy)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--dark-navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--secondary));border-radius:10px}
+
+/* Preloader */
+.preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--dark-navy);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:30px;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.preloader .pl-logo{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:32px;color:#fff;
+  box-shadow:0 0 50px rgba(14,115,184,.6);
+  animation:plPulse 1.6s ease-in-out infinite;
+}
+@keyframes plPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 50px rgba(14,115,184,.6)}
+  50%{transform:scale(1.08);box-shadow:0 0 80px rgba(123,196,0,.6)}
+}
+.preloader .pl-bar{
+  width:220px;height:3px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;
+}
+.preloader .pl-bar span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  animation:plLoad 1.8s ease-in-out forwards;
+}
+@keyframes plLoad{to{width:100%}}
+.preloader .pl-text{color:rgba(255,255,255,.7);font-size:13px;letter-spacing:4px;text-transform:uppercase;font-weight:500}
+
+/* Buttons */
+.btn-x{font-family:var(--font);font-weight:600;border:none;padding:14px 32px;border-radius:50px;display:inline-flex;align-items:center;gap:10px;transition:var(--transition);position:relative;overflow:hidden;cursor:pointer;font-size:14px;letter-spacing:.5px}
+.btn-primary-x{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 10px 30px rgba(14,115,184,.35)}
+.btn-primary-x:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(14,115,184,.5);color:#fff}
+.btn-secondary-x{background:linear-gradient(135deg,var(--secondary),var(--secondary-dark));color:var(--dark-navy);box-shadow:0 10px 30px rgba(123,196,0,.35)}
+.btn-secondary-x:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(123,196,0,.5);color:var(--dark-navy)}
+.btn-outline-x{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-outline-x:hover{background:#fff;color:var(--dark-navy);border-color:#fff;transform:translateY(-3px)}
+.btn-x i{transition:transform .3s}
+.btn-x:hover i{transform:translateX(4px)}
+.btn-primary-x::before,.btn-secondary-x::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transition:left .6s;
+}
+.btn-primary-x:hover::before,.btn-secondary-x:hover::before{left:100%}
+
+/* Section Helpers */
+section{position:relative;padding:110px 0;overflow:hidden}
+.section-light{background:var(--gray-50)}
+.section-dark{background:var(--dark-navy);color:#fff}
+.section-dark h1,.section-dark h2,.section-dark h3,.section-dark h4{color:#fff}
+.section-dark p{color:rgba(255,255,255,.7)}
+
+.section-head{text-align:center;max-width:720px;margin:0 auto 70px}
+.section-head .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,115,184,.1);color:var(--primary);
+  padding:8px 18px;border-radius:50px;font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;
+}
+.section-head .eyebrow.green{background:rgba(123,196,0,.12);color:var(--secondary-dark)}
+.section-dark .section-head .eyebrow{background:rgba(14,115,184,.2);color:#5fb4ee}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:18px;letter-spacing:-1px}
+.section-head h2 .grad{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.section-head p{font-size:16px;color:var(--gray-500)}
+.section-dark .section-head p{color:rgba(255,255,255,.65)}
+
+/* ========================================
+   NAVBAR - COMPLETE SOLUTION
+======================================== */
+.navbar-x {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 18px 0;
+    transition: var(--transition);
+}
+
+/* ✅ স্ক্রল হলে নেভবারে ব্যাকগ্রাউন্ড */
+.navbar-x.scrolled {
+    background: rgba(4, 20, 44, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 10px 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ✅ অন্য পেজে ডিফল্ট ব্যাকগ্রাউন্ড (স্ক্রল ছাড়াই) */
+.navbar-x.dark-nav {
+    background: rgba(4, 20, 44, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.navbar-x .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.navbar-x .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.navbar-x .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.navbar-x .brand-text strong {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.navbar-x .brand-text span {
+    color: var(--secondary);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.navbar-x .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ✅ নেভ লিংক - ডিফল্ট হোয়াইট (সব পেজে) */
+.navbar-x .nav-links a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    position: relative;
+    letter-spacing: 0.3px;
+    transition: var(--transition);
+}
+
+/* ✅ Hover ও Active স্টেট */
+.navbar-x .nav-links a:hover,
+.navbar-x .nav-links a.active {
+    color: #7BC400;
+}
+
+/* ✅ আন্ডারলাইন ইফেক্ট */
+.navbar-x .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: var(--transition);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.navbar-x .nav-links a:hover::after,
+.navbar-x .nav-links a.active::after {
+    width: 60%;
+}
+
+/* ✅ স্ক্রল হলে আরও ব্রাইট */
+.navbar-x.scrolled .nav-links a:hover,
+.navbar-x.scrolled .nav-links a.active {
+    color: #ffffff;
+}
+
+.navbar-x .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar-x .quote-btn {
+    padding: 11px 24px;
+    font-size: 13px;
+}
+
+/* ✅ মেনু টগল বাটন - হোয়াইট */
+.navbar-x .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+}
+
+.mobile-menu{position:fixed;top:0;right:-100%;width:85%;max-width:380px;height:100vh;background:var(--dark-navy);z-index:1100;padding:30px;transition:right .5s cubic-bezier(.7,0,.3,1);display:flex;flex-direction:column;gap:20px;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4);}
+.mobile-menu.open{right:0}
+.mobile-menu .mm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-menu .mm-close{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.05)}
+.mobile-menu a{color:rgba(255,255,255,.85);font-size:16px;font-weight:500;padding:14px 16px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;transition:var(--transition);}
+.mobile-menu a:hover,.mobile-menu a.active{background:rgba(14,115,184,.15);color:#fff}
+.mobile-menu a i{color:var(--secondary)}
+.mobile-menu .mm-cta{margin-top:auto}
+.mobile-menu .mm-info{padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.6)}
+.mobile-menu .mm-info p{margin-bottom:8px;color:rgba(255,255,255,.6)}
+.mobile-menu .mm-info i{color:var(--secondary);width:18px}
+
+.menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1050;opacity:0;visibility:hidden;transition:var(--transition);backdrop-filter:blur(4px)}
+.menu-overlay.show{opacity:1;visibility:visible}
+
+/* Hero */
+.hero{min-height:100vh;position:relative;background:linear-gradient(135deg,#04142C 0%,#0a2647 50%,#04142C 100%);display:flex;align-items:center;padding:140px 0 90px;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;z-index:1;opacity:.7}
+.hero .hero-shapes{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero .shape{position:absolute;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));filter:blur(60px);opacity:.25;animation:shapeFloat 12s ease-in-out infinite;}
+.hero .shape.s1{width:380px;height:380px;top:-80px;right:-80px;animation-delay:0s}
+.hero .shape.s2{width:300px;height:300px;bottom:-100px;left:10%;animation-delay:3s;background:linear-gradient(135deg,var(--secondary),var(--primary))}
+.hero .shape.s3{width:200px;height:200px;top:40%;left:-50px;animation-delay:6s}
+@keyframes shapeFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.1)}66%{transform:translate(-20px,30px) scale(.95)}}
+.hero .hero-overlay{position:absolute;inset:0;z-index:3;background:radial-gradient(circle at 30% 50%,transparent 0%,rgba(4,20,44,.4) 70%,rgba(4,20,44,.8) 100%);}
+.hero .container{position:relative;z-index:5}
+.hero .hero-content{max-width:780px}
+.hero .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:8px 18px;border-radius:50px;color:#fff;font-size:13px;font-weight:500;letter-spacing:1px;margin-bottom:24px;}
+.hero .hero-badge i{color:var(--secondary);font-size:10px;animation:dot 2s infinite}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{color:#fff;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:24px;}
+.hero h1 .grad{background:linear-gradient(135deg,#5fb4ee,var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .underline{position:relative;display:inline-block;}
+.hero h1 .underline::after{content:'';position:absolute;left:0;bottom:8px;width:100%;height:14px;background:var(--secondary);opacity:.25;z-index:-1;border-radius:4px;}
+.hero .hero-sub{font-size:18px;color:rgba(255,255,255,.75);max-width:620px;margin-bottom:36px;font-weight:300}
+.hero .hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:50px}
+.hero .hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.hero .hero-stats .hs-item{display:flex;flex-direction:column}
+.hero .hero-stats .hs-num{font-size:34px;font-weight:800;color:#fff;line-height:1}
+.hero .hero-stats .hs-num span{color:var(--secondary)}
+.hero .hero-stats .hs-label{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;letter-spacing:1px}
+
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:5;color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-scroll .mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.4);border-radius:14px;position:relative}
+.hero-scroll .mouse::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:8px;background:var(--secondary);border-radius:2px;animation:scrollDot 1.8s infinite}
+@keyframes scrollDot{0%{opacity:1;top:6px}100%{opacity:0;top:18px}}
+
+/* Glass Cards */
+.glass-card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:32px;transition:var(--transition);}
+.section-dark .glass-card{background:rgba(255,255,255,.04)}
+.glass-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);border-color:rgba(14,115,184,.4)}
+
+/* Feature Cards */
+.feature-card{background:#fff;border-radius:var(--radius-lg);padding:34px 28px;transition:var(--transition);position:relative;overflow:hidden;border:1px solid var(--gray-200);height:100%;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary));transform:scaleX(0);transform-origin:left;transition:var(--transition);}
+.feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:transparent}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-card .fc-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,rgba(14,115,184,.1),rgba(123,196,0,.1));display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--primary);margin-bottom:22px;transition:var(--transition);}
+.feature-card:hover .fc-icon{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;transform:rotate(-6deg) scale(1.05)}
+.feature-card h4{font-size:20px;font-weight:700;margin-bottom:12px}
+.feature-card p{font-size:14px;color:var(--gray-500);margin-bottom:18px}
+.feature-card .fc-link{font-size:13px;font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:8px;letter-spacing:.5px}
+.feature-card .fc-link i{transition:var(--transition)}
+.feature-card:hover .fc-link i{transform:translateX(6px)}
+
+/* Why Choose Us */
+.why-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.why-img img{width:100%;height:560px;object-fit:cover;transition:var(--transition)}
+.why-img:hover img{transform:scale(1.05)}
+.why-img .why-exp{position:absolute;bottom:30px;left:30px;right:30px;background:rgba(4,20,44,.85);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px;display:flex;align-items:center;gap:20px;}
+.why-img .why-exp .num{font-size:48px;font-weight:800;color:var(--secondary);line-height:1}
+.why-img .why-exp .txt{color:#fff}
+.why-img .why-exp .txt strong{display:block;font-size:16px;margin-bottom:4px}
+.why-img .why-exp .txt span{font-size:13px;color:rgba(255,255,255,.7)}
+
+.why-list{display:flex;flex-direction:column;gap:18px;margin-top:30px}
+.why-list li{display:flex;gap:16px;align-items:flex-start}
+.why-list li .wl-icon{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 8px 20px rgba(14,115,184,.3);}
+.why-list li h5{font-size:16px;font-weight:600;margin-bottom:4px}
+.why-list li p{font-size:14px;color:var(--gray-500);margin:0}
+
+/* Stats */
+.stats-section{background:linear-gradient(135deg,var(--dark-navy),var(--dark-navy-2));position:relative;overflow:hidden;padding:80px 0}
+.stats-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(14,115,184,.2),transparent 50%),radial-gradient(circle at 80% 50%,rgba(123,196,0,.15),transparent 50%);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:2}
+.stat-item{text-align:center;padding:20px;position:relative}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:-15px;top:20%;height:60%;width:1px;background:rgba(255,255,255,.1)}
+.stat-item .stat-num{font-size:54px;font-weight:800;color:#fff;line-height:1;margin-bottom:10px}
+.stat-item .stat-num span{color:var(--secondary)}
+.stat-item .stat-label{color:rgba(255,255,255,.65);font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:500}
+
+/* ===========================
+   PREMIUM SERVICE CARDS
+=========================== */
+
+.service-card-x{
+    background:#fff;
+    border-radius:24px;
+    overflow:visible;
+    border:1px solid var(--gray-200);
+    transition:all .45s ease;
+    position:relative;
+    height:100%;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+    margin-bottom:50px;
+}
+
+.service-card-x:hover{
+    transform:translateY(-15px);
+    box-shadow:0 25px 60px rgba(14,115,184,.18);
+    border-color:var(--primary);
+}
+
+.service-card-x .sc-img{
+    position:relative;
+    height:220px;
+    overflow:hidden;
+    background:var(--gray-100);
+    border-radius:24px 24px 0 0;
+}
+
+.service-card-x .sc-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .8s ease;
+}
+
+.service-card-x:hover .sc-img img{
+    transform:scale(1.10);
+}
+
+.service-card-x .sc-img::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(4,20,44,.55), transparent 55%);
+    pointer-events:none;
+}
+
+.service-card-x .sc-icon{
+    position:absolute;
+    bottom:-30px;
+    left:30px;
+    width:60px;
+    height:60px;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:24px;
+    box-shadow:0 10px 30px rgba(14,115,184,.40);
+    z-index:5;
+    transition:all .4s ease;
+    border:3px solid #fff;
+}
+
+.service-card-x:hover .sc-icon{
+    transform:rotate(-8deg) scale(1.1);
+    box-shadow:0 15px 40px rgba(14,115,184,.55);
+}
+
+.service-card-x .sc-body{
+    padding:60px 30px 35px;
+    position:relative;
+    z-index:2;
+    background:#fff;
+    border-radius:0 0 24px 24px;
+}
+
+.service-card-x .sc-body h4{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:14px;
+    color:var(--dark-navy);
+}
+
+.service-card-x .sc-body p{
+    font-size:14px;
+    color:var(--gray-500);
+    margin-bottom:24px;
+    line-height:1.8;
+}
+
+.service-card-x .sc-link{
+    font-size:13px;
+    font-weight:700;
+    color:var(--primary);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    padding:12px 26px;
+    border-radius:50px;
+    background:rgba(14,115,184,.08);
+    transition:all .4s ease;
+}
+
+.service-card-x .sc-link:hover{
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff;
+}
+
+.service-card-x .sc-link i{
+    transition:.3s;
+    font-size:12px;
+}
+
+.service-card-x:hover .sc-link i{
+    transform:translateX(5px);
+}
+
+.service-card-x .sc-tag{
+    position:absolute;
+    top:18px;
+    right:18px;
+    z-index:3;
+    background:linear-gradient(135deg, var(--secondary), #5da000);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:7px 16px;
+    border-radius:50px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    box-shadow:0 4px 15px rgba(123,196,0,.40);
+}
+
+/* SERVICE GRID GAP FIX */
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:50px;
+}
+
+.row.service-row{
+    --bs-gutter-x:2rem;
+    --bs-gutter-y:3.5rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+    .services-grid{grid-template-columns:repeat(3,1fr);}
+}
+
+@media(max-width:991px){
+    .services-grid{grid-template-columns:repeat(2,1fr);gap:40px;}
+    .service-card-x .sc-img{height:200px;}
+    .service-card-x .sc-body{padding:55px 24px 30px;}
+    .service-card-x .sc-icon{width:56px;height:56px;left:24px;}
+}
+
+@media(max-width:575px){
+    .services-grid{grid-template-columns:1fr;gap:35px;}
+    .service-card-x .sc-img{height:180px;}
+    .service-card-x .sc-icon{width:52px;height:52px;font-size:22px;left:20px;border-radius:14px;}
+    .service-card-x .sc-body{padding:50px 20px 28px;}
+    .service-card-x .sc-body h4{font-size:19px;}
+    .service-card-x .sc-link{font-size:12px;padding:10px 22px;}
+}
+/* Products */
+.product-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200);transition:var(--transition);height:100%;}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
+.product-card .pc-img-x{height:200px;overflow:hidden;position:relative;background:var(--gray-100)}
+.product-card .pc-img-x img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.product-card:hover .pc-img-x img{transform:scale(1.08)}
+.product-card .pc-badge{position:absolute;top:12px;left:12px;background:var(--dark-navy);color:#fff;font-size:10px;font-weight:600;padding:4px 10px;border-radius:50px;letter-spacing:.5px}
+.product-card .pc-body-x{padding:18px 20px}
+.product-card .pc-body-x h5{font-size:15px;font-weight:600;margin-bottom:6px}
+.product-card .pc-body-x .pc-cat{font-size:11px;color:var(--primary);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.product-card .pc-body-x .pc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:12px;border-top:1px solid var(--gray-200)}
+.product-card .pc-body-x .pc-foot a{font-size:12px;font-weight:600;color:var(--gray-700);display:inline-flex;align-items:center;gap:6px}
+.product-card .pc-body-x .pc-foot a:hover{color:var(--primary)}
+.product-card .pc-body-x .pc-foot .pc-star{color:#fbbf24;font-size:12px}
+
+/* ===========================
+   PREMIUM PROJECT FILTER
+=========================== */
+.project-filter{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:50px;
+    padding:0 10px;
+}
+
+.project-filter button{
+    background:#fff;
+    border:1.5px solid var(--gray-200);
+    color:var(--gray-700);
+    padding:10px 22px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .4s ease;
+    font-family:var(--font);
+    letter-spacing:.3px;
+    white-space:nowrap;
+    position:relative;
+    overflow:hidden;
+}
+
+.project-filter button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transition:left .6s;
+}
+
+.project-filter button:hover::before{
+    left:100%;
+}
+
+.project-filter button:hover{
+    border-color:var(--primary);
+    color:var(--primary);
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(14,115,184,.15);
+}
+
+.project-filter button.active{
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff;
+    border-color:transparent;
+    box-shadow:0 8px 25px rgba(14,115,184,.35);
+    transform:translateY(-2px);
+}
+
+/* RESPONSIVE FILTER */
+@media(max-width:991px){
+    .project-filter{
+        gap:8px;
+        margin-bottom:40px;
+    }
+    .project-filter button{
+        padding:8px 18px;
+        font-size:12px;
+    }
+}
+
+@media(max-width:575px){
+    .project-filter{
+        gap:8px;
+        margin-bottom:35px;
+        justify-content:flex-start;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+        padding:0 0 15px 0;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+    }
+    .project-filter::-webkit-scrollbar{
+        display:none;
+    }
+    .project-filter button{
+        padding:8px 16px;
+        font-size:12px;
+        flex-shrink:0;
+    }
+}
+/* ===========================
+   PREMIUM GALLERY GRID
+=========================== */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+}
+
+.gallery-item{
+    border-radius:var(--radius);
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    background:var(--gray-200);
+    height:280px;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .6s ease;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+.gallery-item::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(14,115,184,.85), rgba(4,20,44,.85));
+    opacity:0;
+    transition:var(--transition);
+}
+
+.gallery-item:hover::after{
+    opacity:.9;
+}
+
+.gallery-item .gi-icon{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:32px;
+    z-index:2;
+    opacity:0;
+    transform:scale(.7);
+    transition:var(--transition);
+}
+
+.gallery-item:hover .gi-icon{
+    opacity:1;
+    transform:scale(1);
+}
+
+.gallery-item .gi-cat{
+    position:absolute;
+    bottom:16px;
+    left:16px;
+    z-index:3;
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    opacity:0;
+    transform:translateY(10px);
+    transition:var(--transition);
+}
+
+.gallery-item:hover .gi-cat{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* GALLERY RESPONSIVE */
+@media(max-width:991px){
+    .gallery-grid{
+        grid-template-columns:repeat(2, 1fr);
+        gap:16px;
+    }
+    .gallery-item{
+        height:240px;
+    }
+}
+
+@media(max-width:575px){
+    .gallery-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+    .gallery-item{
+        height:220px;
+    }
+    .gallery-item .gi-icon{
+        font-size:26px;
+    }
+}
+
+/* Timeline */
+.timeline{position:relative;padding:40px 0}
+/* Timeline */
+.timeline{position:relative;padding:40px 0}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--primary),var(--secondary));transform:translateX(-50%)}
+.timeline-item{position:relative;padding:0 50px 50px 50px;width:50%;margin-left:0}
+.timeline-item:nth-child(even){margin-left:50%}
+.timeline-item:nth-child(even){text-align:left}
+.timeline-item:nth-child(odd){text-align:right;margin-left:0}
+.timeline-item .ti-dot{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 0 0 6px rgba(14,115,184,.15);}
+.timeline-item:nth-child(odd) .ti-dot{right:-10px}
+.timeline-item:nth-child(even) .ti-dot{left:-10px}
+.timeline-item .ti-content{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-md);position:relative;border:1px solid var(--gray-200);transition:var(--transition);}
+.timeline-item .ti-content:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.timeline-item .ti-num{font-size:14px;color:var(--primary);font-weight:700;letter-spacing:2px;margin-bottom:6px}
+.timeline-item .ti-content h4{font-size:18px;font-weight:700;margin-bottom:8px}
+.timeline-item .ti-content p{font-size:13px;color:var(--gray-500);margin:0}
+@media(max-width:767px){.timeline::before{left:20px}.timeline-item{width:100%;padding:0 0 40px 50px;text-align:left !important;margin-left:0 !important}.timeline-item .ti-dot{left:10px !important;right:auto !important}}
+
+/* Testimonials */
+.testi-section{background:linear-gradient(135deg,var(--dark-navy),var(--dark-navy-2));position:relative;overflow:hidden}
+.testi-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(123,196,0,.1),transparent 50%)}
+.testi-slider{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.testi-card{background:rgba(255,255,255,.05);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:40px;text-align:center;}
+.testi-card .tc-quote{font-size:40px;color:var(--secondary);opacity:.4;margin-bottom:16px}
+.testi-card .tc-stars{color:#fbbf24;font-size:16px;margin-bottom:18px;letter-spacing:3px}
+.testi-card .tc-text{color:rgba(255,255,255,.85);font-size:17px;line-height:1.8;font-weight:300;font-style:italic;margin-bottom:26px}
+.testi-card .tc-user{display:flex;align-items:center;justify-content:center;gap:14px}
+.testi-card .tc-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+.testi-card .tc-name{color:#fff;font-size:15px;font-weight:600}
+.testi-card .tc-meta{color:rgba(255,255,255,.5);font-size:12px;margin-top:2px}
+.testi-card .tc-verified{display:inline-flex;align-items:center;gap:5px;background:rgba(123,196,0,.15);color:var(--secondary);font-size:11px;padding:3px 10px;border-radius:50px;margin-top:6px}
+
+/* Reviews */
+.review-card{background:#fff;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);transition:var(--transition);height:100%;}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.review-card .rc-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.review-card .rc-platform{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.review-card .rc-platform.fb{background:#1877F2}
+.review-card .rc-platform.ggl{background:#fff;border:1px solid var(--gray-200);color:#4285F4}
+.review-card .rc-user-info h6{font-size:15px;font-weight:600;margin:0}
+.review-card .rc-user-info .rc-date{font-size:12px;color:var(--gray-500)}
+.review-card .rc-stars{color:#fbbf24;font-size:13px;margin-bottom:12px;letter-spacing:2px}
+.review-card .rc-text{font-size:13px;color:var(--gray-700);line-height:1.7}
+
+/* Client Logos */
+.client-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:30px;align-items:center}
+.client-logo{background:#fff;border-radius:var(--radius);padding:24px;display:flex;align-items:center;justify-content:center;height:100px;border:1px solid var(--gray-200);transition:var(--transition);filter:grayscale(100%);opacity:.6;}
+.client-logo:hover{filter:grayscale(0);opacity:1;transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.client-logo span{font-weight:700;font-size:18px;color:var(--dark-navy);letter-spacing:1px}
+@media(max-width:991px){.client-logos{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:575px){.client-logos{grid-template-columns:repeat(2,1fr)}}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--primary),var(--dark-navy));position:relative;overflow:hidden;padding:90px 0;}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(123,196,0,.25),transparent 50%);}
+.cta-section::after{content:'';position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:linear-gradient(135deg,var(--secondary),var(--primary));border-radius:50%;filter:blur(80px);opacity:.2;}
+.cta-section .cta-content{position:relative;z-index:2;text-align:center;color:#fff}
+.cta-section h2{color:#fff;font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:16px;letter-spacing:-1px}
+.cta-section p{color:rgba(255,255,255,.85);font-size:17px;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-section .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Page Banner */
+.page-banner{background:linear-gradient(135deg,var(--dark-navy) 0%,#0a2647 70%,var(--primary) 100%);padding:170px 0 90px;position:relative;overflow:hidden;}
+.page-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(123,196,0,.15),transparent 50%);}
+.page-banner .pb-content{position:relative;z-index:2;max-width:700px}
+.page-banner h1{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:14px}
+.page-banner .breadcrumb-x{display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.7);font-size:14px;font-weight:500}
+.page-banner .breadcrumb-x a{color:var(--secondary)}
+.page-banner .breadcrumb-x i{font-size:10px}
+
+/* About */
+
+/* About */
+.value-card{background:#fff;border-radius:var(--radius-lg);padding:32px 26px;border:1px solid var(--gray-200);transition:var(--transition);height:100%;text-align:center;}
+.value-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.value-card .vc-icon{width:72px;height:72px;border-radius:50%;margin:0 auto 20px;background:linear-gradient(135deg,rgba(14,115,184,.1),rgba(123,196,0,.1));display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:28px;transition:var(--transition);}
+.value-card:hover .vc-icon{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;transform:rotateY(180deg)}
+.value-card h4{font-size:18px;font-weight:700;margin-bottom:10px}
+.value-card p{font-size:13px;color:var(--gray-500)}
+
+.team-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--gray-200);transition:var(--transition);}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.team-card .tc-img{height:300px;overflow:hidden;position:relative;background:var(--gray-100)}
+.team-card .tc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.team-card:hover .tc-img img{transform:scale(1.06)}
+.team-card .tc-social{position:absolute;top:16px;right:-50px;display:flex;flex-direction:column;gap:8px;transition:var(--transition);}
+.team-card:hover .tc-social{right:16px}
+.team-card .tc-social a{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--dark-navy);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--transition)}
+.team-card .tc-social a:hover{background:var(--primary);color:#fff}
+.team-card .tc-info{padding:22px;text-align:center}
+.team-card .tc-info h5{font-size:17px;font-weight:700;margin-bottom:4px}
+.team-card .tc-info span{font-size:13px;color:var(--primary);font-weight:500}
+
+.achievement-card{background:rgba(255,255,255,.04);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:30px;text-align:center;transition:var(--transition);height:100%;}
+.achievement-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);border-color:rgba(123,196,0,.3)}
+.achievement-card .ac-icon{font-size:36px;color:var(--secondary);margin-bottom:14px}
+.achievement-card .ac-num{font-size:38px;font-weight:800;color:#fff;line-height:1;margin-bottom:6px}
+.achievement-card .ac-label{color:rgba(255,255,255,.65);font-size:13px}
+
+/* Videos */
+.video-card{border-radius:var(--radius-lg);overflow:hidden;position:relative;cursor:pointer;height:300px;background:var(--dark-navy);}
+.video-card img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:var(--transition)}
+.video-card:hover img{transform:scale(1.08);opacity:.5}
+.video-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,20,44,.9),transparent 60%)}
+.video-card .vc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;transition:var(--transition);}
+.video-card:hover .vc-play{background:var(--secondary);border-color:var(--secondary);transform:translate(-50%,-50%) scale(1.1);color:var(--dark-navy)}
+.video-card .vc-info{position:absolute;bottom:0;left:0;right:0;padding:24px;z-index:2}
+.video-card .vc-info .vc-cat{color:var(--secondary);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block}
+.video-card .vc-info h5{color:#fff;font-size:17px;font-weight:600;margin:0}
+
+.video-platform-tag{position:absolute;top:14px;left:14px;z-index:3;background:rgba(255,0,0,.9);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;display:flex;align-items:center;gap:5px;}
+.video-platform-tag.fb{background:#1877F2}
+.video-platform-tag.local{background:var(--secondary);color:var(--dark-navy)}
+
+/* Contact */
+.contact-info-card{background:#fff;border-radius:var(--radius-lg);padding:30px;border:1px solid var(--gray-200);transition:var(--transition);height:100%;text-align:center;}
+.contact-info-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+.contact-info-card .cic-icon{width:64px;height:64px;border-radius:16px;margin:0 auto 18px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 10px 25px rgba(14,115,184,.3);}
+.contact-info-card h5{font-size:16px;font-weight:700;margin-bottom:8px}
+.contact-info-card p{font-size:14px;color:var(--gray-500);margin:0}
+.contact-info-card a{color:var(--gray-700);font-weight:500}
+.contact-info-card a:hover{color:var(--primary)}
+
+.form-control-x{width:100%;padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:12px;font-family:var(--font);font-size:14px;background:var(--gray-50);transition:var(--transition);color:var(--dark-navy);}
+.form-control-x:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(14,115,184,.1)}
+.form-control-x::placeholder{color:var(--gray-300)}
+textarea.form-control-x{min-height:130px;resize:vertical}
+
+.contact-map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);height:450px;border:1px solid var(--gray-200)}
+.contact-map iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+.contact-map iframe:hover{filter:grayscale(0)}
+
+.biz-hours{background:#fff;border-radius:var(--radius-lg);padding:30px;border:1px solid var(--gray-200)}
+.biz-hours h5{font-size:17px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.biz-hours h5 i{color:var(--primary)}
+.biz-hours .bh-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--gray-200);font-size:14px}
+.biz-hours .bh-row:last-child{border-bottom:none}
+.biz-hours .bh-row .bh-day{color:var(--gray-700);font-weight:500}
+.biz-hours .bh-row .bh-time{color:var(--primary);font-weight:600}
+.biz-hours .bh-row.closed .bh-time{color:#ef4444}
+
+/* Footer */
+.footer{background:var(--dark-navy);color:rgba(255,255,255,.7);padding:80px 0 0;position:relative;overflow:hidden;}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--primary));}
+.footer::after{content:'';position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(14,115,184,.15),transparent 70%);}
+.footer .footer-top{position:relative;z-index:2}
+.footer h4{color:#fff;font-size:17px;font-weight:700;margin-bottom:24px;letter-spacing:.5px}
+.footer .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.footer-logo{
+    height:70px;
+    width:auto;
+}
+.footer .footer-about p{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:20px;line-height:1.7}
+.footer .footer-social{display:flex;gap:10px}
+.footer .footer-social a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;transition:var(--transition);}
+.footer .footer-social a:hover{background:linear-gradient(135deg,var(--primary),var(--secondary));transform:translateY(-3px)}
+
+.footer .footer-links{display:flex;flex-direction:column;gap:10px}
+.footer .footer-links a{font-size:14px;color:rgba(255,255,255,.6);transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
+.footer .footer-links a:hover{color:var(--secondary);padding-left:6px}
+.footer .footer-links a i{font-size:10px;color:var(--secondary)}
+
+.footer .footer-contact li{display:flex;gap:12px;margin-bottom:16px;font-size:14px;color:rgba(255,255,255,.6)}
+.footer .footer-contact li i{color:var(--secondary);font-size:16px;margin-top:3px;flex-shrink:0}
+.footer .footer-contact li a{color:rgba(255,255,255,.6)}
+.footer .footer-contact li a:hover{color:#fff}
+
+.footer .footer-newsletter p{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:16px}
+.footer .news-form{position:relative}
+.footer .news-form input{width:100%;padding:14px 50px 14px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:50px;color:#fff;font-family:var(--font);font-size:13px;}
+.footer .news-form input::placeholder{color:rgba(255,255,255,.4)}
+.footer .news-form input:focus{outline:none;border-color:var(--secondary)}
+.footer .news-form button{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:14px;cursor:pointer;transition:var(--transition);}
+.footer .news-form button:hover{transform:translateY(-50%) scale(1.08)}
+
+.footer .footer-bottom{margin-top:60px;padding:24px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.5);}
+.footer .footer-bottom a{color:var(--secondary)}
+
+/* Floating Buttons */
+.whatsapp-btn{position:fixed;bottom:30px;left:30px;z-index:900;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:var(--transition);cursor:pointer;animation:waPulse 2s infinite;}
+.whatsapp-btn:hover{transform:scale(1.1) rotate(8deg)}
+@keyframes waPulse{0%{box-shadow:0 10px 30px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 10px 30px rgba(37,211,102,.4),0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 10px 30px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,0)}}
+
+.back-top{position:fixed;bottom:30px;right:30px;z-index:900;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 10px 30px rgba(14,115,184,.4);opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--transition);cursor:pointer;border:none;}
+.back-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.back-top:hover{transform:translateY(-4px)}
+
+/* Lightbox & Modals */
+.lightbox{position:fixed;inset:0;background:rgba(4,20,44,.95);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition);backdrop-filter:blur(10px);padding:30px;}
+.lightbox.show{opacity:1;visibility:visible}
+.lightbox img{max-width:90%;max-height:85vh;border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lightbox .lb-close{position:absolute;top:30px;right:30px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:22px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.lightbox .lb-close:hover{background:var(--secondary);color:var(--dark-navy);transform:rotate(90deg)}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:20px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.lightbox .lb-nav:hover{background:var(--primary)}
+.lightbox .lb-prev{left:30px}
+.lightbox .lb-next{right:30px}
+.lightbox .lb-caption{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(255,255,255,.1);padding:8px 20px;border-radius:50px;backdrop-filter:blur(10px)}
+
+.video-modal{position:fixed;inset:0;background:rgba(4,20,44,.95);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition);backdrop-filter:blur(10px);padding:30px;}
+.video-modal.show{opacity:1;visibility:visible}
+.video-modal .vm-container{width:100%;max-width:900px;position:relative}
+.video-modal .vm-close{position:absolute;top:-50px;right:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:20px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.video-modal .vm-close:hover{background:#ef4444;transform:rotate(90deg)}
+.video-modal .vm-frame{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000}
+.video-modal .vm-frame video,.video-modal .vm-frame iframe{width:100%;height:100%;border:0}
+
+/* Pages */
+.page{display:none;animation:pageIn .6s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Responsive */
+@media(max-width:1199px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:40px}.stat-item:nth-child(2)::after{display:none}}
+@media(max-width:991px){.navbar-x .nav-links,.navbar-x .nav-cta{display:none}.navbar-x .menu-toggle{display:flex;align-items:center;justify-content:center}section{padding:80px 0}.why-img img{height:400px}.footer .footer-bottom{justify-content:center;text-align:center}}
+@media(max-width:767px){section{padding:60px 0}.hero{padding:120px 0 70px}.hero .hero-stats{gap:24px}.hero .hero-stats .hs-num{font-size:28px}.stats-grid{grid-template-columns:1fr;gap:30px}.stat-item::after{display:none !important}.stat-item{border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:30px}.whatsapp-btn{width:54px;height:54px;font-size:24px;bottom:20px;left:20px}.back-top{width:46px;height:46px;bottom:20px;right:20px}.section-head{margin-bottom:50px}.testi-card{padding:30px 24px}.testi-card .tc-text{font-size:15px}}
+
+/* Swiper */
+.swiper-button-next,.swiper-button-prev{width:50px !important;height:50px !important;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border-radius:50%;color:#fff !important;transition:var(--transition)}
+.swiper-button-next:hover,.swiper-button-prev:hover{background:var(--primary)}
+.swiper-button-next::after,.swiper-button-prev::after{font-size:18px !important;font-weight:700}
+.swiper-pagination-bullet{background:#fff !important;opacity:.4 !important;width:10px !important;height:10px !important}
+.swiper-pagination-bullet-active{opacity:1 !important;background:var(--secondary) !important;width:28px !important;border-radius:5px !important}
+
+/* Logo Fallback */
+.logo-fallback{display:flex;align-items:center;gap:10px;}
+.logo-fallback .lf-mark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;letter-spacing:-1px;box-shadow:0 8px 20px rgba(14,115,184,.4);}
+.logo-fallback .lf-text strong{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:.5px;line-height:1}
+.logo-fallback .lf-text span{display:block;color:var(--secondary);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-top:3px;font-weight:600}
+.navbar-x.scrolled .logo-fallback .lf-mark{width:40px;height:40px;font-size:16px}
+.navbar-x.scrolled .logo-fallback .lf-text strong{font-size:18px}
+
+/* Project Popup */
+.project-popup{position:fixed;inset:0;background:rgba(4,20,44,.92);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:var(--transition);backdrop-filter:blur(10px);padding:30px;overflow-y:auto;}
+.project-popup.show{opacity:1;visibility:visible}
+.project-popup .pp-box{background:#fff;border-radius:var(--radius-lg);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.9);transition:var(--transition);}
+.project-popup.show .pp-box{transform:scale(1)}
+.project-popup .pp-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);border:none;color:var(--dark-navy);font-size:18px;cursor:pointer;z-index:5;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.project-popup .pp-close:hover{background:var(--secondary);transform:rotate(90deg)}
+.project-popup .pp-img{width:100%;height:400px;object-fit:cover}
+.project-popup .pp-body{padding:36px}
+.project-popup .pp-body .pp-cat{color:var(--primary);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:block}
+.project-popup .pp-body h3{font-size:26px;font-weight:800;margin-bottom:14px}
+.project-popup .pp-body p{color:var(--gray-500);margin-bottom:20px}
+.project-popup .pp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px;background:var(--gray-50);border-radius:var(--radius);margin-bottom:20px}
+.project-popup .pp-meta .pm-item span{display:block;font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.project-popup .pp-meta .pm-item strong{font-size:14px;color:var(--dark-navy)}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="pl-logo">M</div>
+  <div class="pl-bar"><span></span></div>
+  <div class="pl-text">MANAF Engineering</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-x" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-page="home">
+        <a href="#home" class="brand" data-page="home">
+    <img src="assets/logo/logo.png" alt="MANAF Engineering" style="height:60px;">
+</a>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-page="home" class="active">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#services" data-page="services">Services</a>
+        <a href="#projects" data-page="projects">Projects</a>
+        <a href="#products" data-page="products">Products</a>
+        <a href="#gallery" data-page="gallery">Gallery</a>
+        <a href="#videos" data-page="videos">Videos</a>
+        <a href="#contact" data-page="contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#contact" data-page="contact" class="btn-x btn-secondary-x quote-btn"><i class="fas fa-calculator"></i> Get Quote</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-head">
+    <img src="assets/logo/logo.png" alt="MANAF Engineering" style="height:60px;">
+    <button class="mm-close" id="mmClose"><i class="fas fa-times"></i></button>
+  </div>
+  <a href="#home" data-page="home" class="active"><span>Home</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#about" data-page="about"><span>About Us</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#services" data-page="services"><span>Services</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#projects" data-page="projects"><span>Projects</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#products" data-page="products"><span>Products</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#gallery" data-page="gallery"><span>Gallery</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#videos" data-page="videos"><span>Videos</span><i class="fas fa-chevron-right"></i></a>
+  <a href="#contact" data-page="contact"><span>Contact</span><i class="fas fa-chevron-right"></i></a>
+  <div class="mm-cta">
+    <a href="#contact" data-page="contact" class="btn-x btn-secondary-x w-100" style="justify-content:center"><i class="fas fa-calculator"></i> Request Quote</a>
+  </div>
+  <div class="mm-info">
+    <p><i class="fas fa-map-marker-alt"></i> 39/12 East Hajipara, Rampura, Dhaka-1219</p>
+    <p><i class="fas fa-phone"></i> +8801714302032</p>
+    <p><i class="fas fa-envelope"></i> manafegr@gmail.com</p>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<main class="page active" id="page-home">
+  <section class="hero" id="hero" style="padding-top:140px;padding-bottom:90px">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-shapes">
+      <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-circle"></i> BANGLADESH'S PREMIUM ENGINEERING COMPANY</div>
+        <h1>Design <span class="grad">•</span> Develop <span class="grad">•</span> <span class="underline">Build</span><br>Engineering <span class="grad">Excellence</span></h1>
+        <p class="hero-sub">From luxury swimming pools and spectacular water fountains to wellness systems and recreational developments — MANAF Engineering transforms ambitious ideas into reality with precision, innovation and uncompromising quality.</p>
+        <div class="hero-btns">
+          <a href="#projects" data-page="projects" class="btn-x btn-primary-x">Explore Projects <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" data-page="contact" class="btn-x btn-outline-x"><i class="fas fa-comments"></i> Free Consultation</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs-item"><div class="hs-num"><span class="counter" data-target="250">0</span><span>+</span></div><div class="hs-label">Projects Completed</div></div>
+          <div class="hs-item"><div class="hs-num"><span class="counter" data-target="12">0</span><span>+</span></div><div class="hs-label">Years Experience</div></div>
+          <div class="hs-item"><div class="hs-num"><span class="counter" data-target="180">0</span><span>+</span></div><div class="hs-label">Happy Clients</div></div>
+          <div class="hs-item"><div class="hs-num"><span class="counter" data-target="20">0</span><span>+</span></div><div class="hs-label">Expert Team</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="mouse"></div><span>Scroll</span></div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="why-img">
+            <img src="assets/images/hero/about-intro.jpg" alt="MANAF Engineering" onerror="imgError(this,'MANAF Engineering');">
+            <div class="why-exp">
+              <div class="num">12+</div>
+              <div class="txt"><strong>Years of Excellence</strong><span>Trusted Engineering Partner in Bangladesh</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="section-head text-start" style="margin-bottom:24px">
+            <span class="eyebrow"><i class="fas fa-building"></i> About MANAF Engineering</span>
+            <h2>Building <span class="grad">Aspirations</span>, Engineering Reality</h2>
+          </div>
+          <p style="font-size:15px;color:var(--gray-500);margin-bottom:18px">MANAF Engineering started its journey with a commitment to modern design and large-scale residential and commercial project development. We strive to provide specific and excellent solutions according to the wishes and needs of our customers so that their aspirations become reality.</p>
+          <p style="font-size:15px;color:var(--gray-500);margin-bottom:24px">As a trusted swimming pool company in Bangladesh, we offer end-to-end services — from design and construction to maintenance and equipment supply. We also manufacture water fountains, Jacuzzi, steam and sauna systems with complete sales, installation and maintenance services.</p>
+          <ul class="why-list">
+            <li><div class="wl-icon"><i class="fas fa-check"></i></div><div><h5>End-to-End Engineering Solutions</h5><p>From concept design to final commissioning under one roof.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-medal"></i></div><div><h5>International Quality Standards</h5><p>Premium materials, expert craftsmanship and rigorous testing.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-headset"></i></div><div><h5>Dedicated After-Sales Support</h5><p>Maintenance, repair and equipment supply whenever you need.</p></div></li>
+          </ul>
+          <div class="mt-4"><a href="#about" data-page="about" class="btn-x btn-primary-x">More About Us <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow"><i class="fas fa-cogs"></i> What We Do</span>
+        <h2>Our Premium <span class="grad">Services</span></h2>
+        <p>Comprehensive engineering solutions covering pools, fountains, wellness systems, landscapes and recreational developments.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-swimming-pool"></i></div>
+            <h4>Swimming Pool</h4>
+            <p>Custom-designed pools built with precision — from concept to commissioning, including maintenance.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-water"></i></div>
+            <h4>Water Fountain</h4>
+            <p>Spectacular water fountains — musical, dancing and architectural features that captivate.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-hot-tub"></i></div>
+            <h4>Jacuzzi & Spa</h4>
+            <p>Premium Jacuzzi, steam and sauna systems for residential and commercial wellness.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-tint"></i></div>
+            <h4>Water Treatment</h4>
+            <p>Advanced filtration and treatment systems ensuring crystal-clear, safe water.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-mountain"></i></div>
+            <h4>Landscape & Koi Pond</h4>
+            <p>Vertical gardens, Koi ponds and themed landscapes that bring nature closer.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card">
+            <div class="fc-icon"><i class="fas fa-tree"></i></div>
+            <h4>Water & Theme Park</h4>
+            <p>Complete water park and theme park design, development and construction.</p>
+            <a href="#services" data-page="services" class="fc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5" data-aos="fade-up"><a href="#services" data-page="services" class="btn-x btn-primary-x">View All Services <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+          <div class="section-head text-start" style="margin-bottom:24px">
+            <span class="eyebrow green"><i class="fas fa-award"></i> Why Choose Us</span>
+            <h2>The MANAF <span class="grad">Advantage</span></h2>
+            <p>We combine technical expertise, premium materials and creative vision to deliver engineering solutions that exceed expectations.</p>
+          </div>
+          <ul class="why-list">
+            <li><div class="wl-icon"><i class="fas fa-drafting-compass"></i></div><div><h5>Expert Design & Engineering</h5><p>Custom 3D models, technical drawings and precision engineering for every project.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-tools"></i></div><div><h5>Premium Materials & Equipment</h5><p>Imported, high-quality equipment and materials for lasting performance.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-user-tie"></i></div><div><h5>Skilled & Experienced Team</h5><p>Engineers, designers and technicians with years of specialized experience.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-shield-alt"></i></div><div><h5>Quality Assurance & Warranty</h5><p>Rigorous quality control and comprehensive warranty on every installation.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-rupee-sign"></i></div><div><h5>Competitive Pricing</h5><p>Transparent, value-driven pricing without compromising on quality.</p></div></li>
+          </ul>
+        </div>
+        <div class="col-lg-6 order-lg-0" data-aos="fade-left">
+          <div class="why-img">
+            <img src="assets/images/hero/why-choose.jpg" alt="Why Choose MANAF" onerror="imgError(this,'Why Choose Us');">
+            <div class="why-exp">
+              <div class="num">100%</div>
+              <div class="txt"><strong>Client Satisfaction</strong><span>Verified by Reviews & Testimonials</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section" style="padding:80px 0">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-aos="zoom-in" data-aos-delay="0"><div class="stat-num"><span class="counter" data-target="250">0</span><span>+</span></div><div class="stat-label">Projects Completed</div></div>
+        <div class="stat-item" data-aos="zoom-in" data-aos-delay="100"><div class="stat-num"><span class="counter" data-target="180">0</span><span>+</span></div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-item" data-aos="zoom-in" data-aos-delay="200"><div class="stat-num"><span class="counter" data-target="45">0</span><span>+</span></div><div class="stat-label">Expert Engineers</div></div>
+        <div class="stat-item" data-aos="zoom-in" data-aos-delay="300"><div class="stat-num"><span class="counter" data-target="12">0</span><span>+</span></div><div class="stat-label">Years Experience</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow"><i class="fas fa-images"></i> Recent Work</span>
+        <h2>Featured <span class="grad">Projects</span></h2>
+        <p>A showcase of our finest engineering projects across pools, fountains, wellness and landscape developments.</p>
+      </div>
+    </div>
+    <div class="container-fluid px-4 px-lg-5">
+      <div class="swiper recent-projects-slider" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="project-card" data-project="1"><img src="assets/images/projects/project-1.jpg" alt="Project" onerror="imgError(this,'Project 1');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Swimming Pool</span><h4>Luxury Residential Pool</h4><p>Premium infinity pool with LED lighting and automated filtration.</p></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="2"><img src="assets/images/projects/project-2.jpg" alt="Project" onerror="imgError(this,'Project 2');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Musical Fountain</span><h4>Musical Dancing Fountain</h4><p>Synchronized water display with music and dynamic LED lighting.</p></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="3"><img src="assets/images/projects/project-3.jpg" alt="Project" onerror="imgError(this,'Project 3');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Park</span><h4>Theme Water Park</h4><p>Complete water park with wave pool, slides and splash zones.</p></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="4"><img src="assets/images/projects/project-4.jpg" alt="Project" onerror="imgError(this,'Project 4');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Jacuzzi & Spa</span><h4>Wellness Spa Suite</h4><p>Complete wellness installation with Jacuzzi, steam and sauna.</p></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="5"><img src="assets/images/projects/project-5.jpg" alt="Project" onerror="imgError(this,'Project 5');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Landscape</span><h4>Koi Pond & Garden</h4><p>Serene landscape with Koi pond, vertical garden and waterfalls.</p></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="6"><img src="assets/images/projects/project-6.jpg" alt="Project" onerror="imgError(this,'Project 6');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Fountain</span><h4>Architectural Fountain</h4><p>Statement water feature for commercial plaza entrance.</p></div></div></div>
+        </div>
+        <div class="swiper-button-next"></div><div class="swiper-button-prev"></div><div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow"><i class="fas fa-play-circle"></i> Watch Us In Action</span>
+        <h2>Working Project <span class="grad">Videos</span></h2>
+        <p>See our engineering solutions come to life through these project showcases.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="video-card" data-video="assets/videos/project-video-1.mp4" data-type="local">
+            <span class="video-platform-tag local"><i class="fas fa-video"></i> Project Video</span>
+            <img src="assets/images/projects/project-1.jpg" alt="Video" onerror="imgError(this,'Video 1');">
+            <div class="vc-play"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Swimming Pool</span><h5>Luxury Pool Construction Timelapse</h5></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-type="youtube">
+            <span class="video-platform-tag"><i class="fab fa-youtube"></i> YouTube</span>
+            <img src="assets/images/projects/project-2.jpg" alt="Video" onerror="imgError(this,'Video 2');">
+            <div class="vc-play"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Musical Fountain</span><h5>Musical Fountain Night Show</h5></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-type="youtube">
+            <span class="video-platform-tag"><i class="fab fa-youtube"></i> YouTube</span>
+            <img src="assets/images/projects/project-3.jpg" alt="Video" onerror="imgError(this,'Video 3');">
+            <div class="vc-play"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Water Park</span><h5>Theme Park Project Showcase</h5></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="video-card" data-video="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/facebook/videos/10153231379946729/" data-type="facebook">
+            <span class="video-platform-tag fb"><i class="fab fa-facebook-f"></i> Facebook</span>
+            <img src="assets/images/projects/project-4.jpg" alt="Video" onerror="imgError(this,'Video 4');">
+            <div class="vc-play"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Jacuzzi</span><h5>Spa Suite Installation</h5></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="video-card" data-video="assets/videos/project-video-2.mp4" data-type="local">
+            <span class="video-platform-tag local"><i class="fas fa-video"></i> Project Video</span>
+            <img src="assets/images/projects/project-5.jpg" alt="Video" onerror="imgError(this,'Video 5');">
+            <div class="vc-play"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Landscape</span><h5>Koi Pond & Garden Build</h5></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5" data-aos="fade-up"><a href="#videos" data-page="videos" class="btn-x btn-secondary-x">View All Videos <i class="fas fa-play"></i></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow green"><i class="fas fa-stream"></i> How We Work</span>
+        <h2>Our Design <span class="grad">Process</span></h2>
+        <p>A streamlined process that transforms your vision into engineered reality.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">STEP 01</div><h4>Consultation & Site Survey</h4><p>We understand your needs, survey the site and discuss feasibility, budget and timeline.</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">STEP 02</div><h4>Design & 3D Modeling</h4><p>Custom 3D models, technical drawings and material specifications for your approval.</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">STEP 03</div><h4>Engineering & Construction</h4><p>Precision execution by skilled engineers using premium materials and equipment.</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">STEP 04</div><h4>Testing & Commissioning</h4><p>Rigorous quality testing, system calibration and final handover with full documentation.</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">STEP 05</div><h4>Maintenance & Support</h4><p>Ongoing maintenance, repairs and equipment supply to keep your investment perfect.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testi-section">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow"><i class="fas fa-quote-right"></i> Testimonials</span>
+        <h2>What Our <span class="grad">Clients Say</span></h2>
+        <p>Real feedback from clients who trusted MANAF Engineering with their projects.</p>
+      </div>
+      <div class="swiper testi-slider" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="testi-card"><div class="tc-quote"><i class="fas fa-quote-left"></i></div><div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="tc-text">"MANAF Engineering transformed our rooftop into a stunning oasis. The pool quality and finishing exceeded our expectations. Truly international standard work right here in Dhaka."</p><div class="tc-user"><div class="tc-avatar">RS</div><div><div class="tc-name">Rahul Sharma</div><div class="tc-meta">Residential Pool • Gulshan, Dhaka</div><div class="tc-verified"><i class="fas fa-check-circle"></i> Verified Client</div></div></div></div></div>
+          <div class="swiper-slide"><div class="testi-card"><div class="tc-quote"><i class="fas fa-quote-left"></i></div><div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="tc-text">"The musical fountain they installed at our shopping complex has become the area's signature attraction. Professional team, on-time delivery and excellent after-sales service."</p><div class="tc-user"><div class="tc-avatar">AK</div><div><div class="tc-name">Anwar Kamal</div><div class="tc-meta">Musical Fountain • Chittagong</div><div class="tc-verified"><i class="fas fa-check-circle"></i> Verified Client</div></div></div></div></div>
+          <div class="swiper-slide"><div class="testi-card"><div class="tc-quote"><i class="fas fa-quote-left"></i></div><div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="tc-text">"From design to commissioning, MANAF Engineering handled our entire wellness center — Jacuzzi, steam and sauna. The quality of equipment and installation is world-class."</p><div class="tc-user"><div class="tc-avatar">SI</div><div><div class="tc-name">Shamim Islam</div><div class="tc-meta">Wellness Spa • Banani, Dhaka</div><div class="tc-verified"><i class="fas fa-check-circle"></i> Verified Client</div></div></div></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow green"><i class="fas fa-star-half-alt"></i> Verified Reviews</span>
+        <h2>Facebook & Google <span class="grad">Reviews</span></h2>
+        <p>Authentic reviews from our social platforms — see what clients say about MANAF Engineering.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="review-card"><div class="rc-head"><div class="rc-platform fb"><i class="fab fa-facebook-f"></i></div><div class="rc-user-info"><h6>Tanvir Ahmed</h6><div class="rc-date">2 weeks ago</div></div></div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">Outstanding work on our hotel swimming pool. Professional team, premium materials and on-time delivery. Highly recommended for any commercial pool project.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="review-card"><div class="rc-head"><div class="rc-platform ggl"><i class="fab fa-google"></i></div><div class="rc-user-info"><h6>Nusrat Jahan</h6><div class="rc-date">1 month ago</div></div></div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">The vertical garden and Koi pond they designed for our home is absolutely stunning. Their attention to detail and creativity is unmatched in Bangladesh.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="review-card"><div class="rc-head"><div class="rc-platform fb"><i class="fab fa-facebook-f"></i></div><div class="rc-user-info"><h6>Md. Karim Uddin</h6><div class="rc-date">1 month ago</div></div></div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">Excellent service for our community water fountain. The dancing fountain with LED lights is the highlight of our area. Great team, fair pricing.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="review-card"><div class="rc-head"><div class="rc-platform ggl"><i class="fab fa-google"></i></div><div class="rc-user-info"><h6>Fahim Rahman</h6><div class="rc-date">2 months ago</div></div></div><div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="rc-text">Built our water park wave pool and slides with precision engineering. The maintenance support has been fantastic. Truly a world-class engineering company.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:70px 0">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up" style="margin-bottom:40px">
+        <span class="eyebrow"><i class="fas fa-handshake"></i> Trusted By</span>
+        <h2>Our <span class="grad">Valued Clients</span></h2>
+      </div>
+      <div class="client-logos" data-aos="fade-up">
+        <div class="client-logo"><span>AQUA RESORT</span></div><div class="client-logo"><span>SKY TOWERS</span></div><div class="client-logo"><span>BLUE HORIZON</span></div><div class="client-logo"><span>PREMIER SPA</span></div><div class="client-logo"><span>GRAND PLAZA</span></div><div class="client-logo"><span>ROYAL HOTELS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Ready to Build Something Extraordinary?</h2>
+        <p>Let's transform your vision into engineered reality. Get a free consultation and quote from our expert team today.</p>
+        <div class="cta-btns">
+          <a href="tel:+8801714302032" class="btn-x btn-secondary-x"><i class="fas fa-phone"></i> +8801714302032</a>
+          <a href="#contact" data-page="contact" class="btn-x btn-outline-x"><i class="fas fa-envelope"></i> Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ABOUT PAGE -->
+<main class="page" id="page-about">
+    <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="why-img">
+            <img src="assets/images/hero/about-story.jpg" alt="Our Story" onerror="imgError(this,'Our Story');">
+            <div class="why-exp"><div class="num">2012</div><div class="txt"><strong>Established</strong><span>Engineering Excellence Since Day One</span></div></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="section-head text-start" style="margin-bottom:24px"><span class="eyebrow"><i class="fas fa-history"></i> Our Story</span><h2>A Journey of <span class="grad">Innovation</span> & Excellence</h2></div>
+          <p style="font-size:15px;color:var(--gray-500);margin-bottom:18px">MANAF Engineering started its journey with a commitment to modern design and large-scale residential and commercial project development. What began as a small team of passionate engineers has grown into one of Bangladesh's most trusted engineering firms.</p>
+          <p style="font-size:15px;color:var(--gray-500);margin-bottom:18px">We strive to provide specific and excellent solutions according to the wishes and needs of our customers so that their aspirations become reality. Our expertise spans swimming pools, water fountains, Jacuzzi, steam and sauna systems, water treatment, landscapes and complete water park developments.</p>
+          <p style="font-size:15px;color:var(--gray-500);margin-bottom:24px">As importers, wholesalers and retailers of fountain and pool equipment, we ensure that every project uses genuine, high-quality materials. Our end-to-end approach — from design and construction to maintenance — makes us the single partner you need for any engineering project.</p>
+          <a href="#contact" data-page="contact" class="btn-x btn-primary-x">Work With Us <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right"><div class="glass-card" style="height:100%"><div class="fc-icon" style="background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;width:70px;height:70px;font-size:28px;margin-bottom:24px"><i class="fas fa-bullseye"></i></div><h3 style="color:#fff;font-size:24px;margin-bottom:14px">Our Mission</h3><p style="color:rgba(255,255,255,.7);font-size:15px">To deliver innovative, reliable and high-quality engineering solutions that exceed client expectations and transform ideas into reality. We are committed to precision, creativity and lasting value in every project we undertake.</p></div></div>
+        <div class="col-md-6" data-aos="fade-left"><div class="glass-card" style="height:100%"><div class="fc-icon" style="background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;width:70px;height:70px;font-size:28px;margin-bottom:24px"><i class="fas fa-eye"></i></div><h3 style="color:#fff;font-size:24px;margin-bottom:14px">Our Vision</h3><p style="color:rgba(255,255,255,.7);font-size:15px">To become Bangladesh's most trusted and innovative engineering company in swimming pools, water features, wellness systems and recreational developments — setting international standards for quality and creativity.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow green"><i class="fas fa-gem"></i> What We Stand For</span><h2>Our Core <span class="grad">Values</span></h2><p>The principles that guide every decision, every project and every relationship at MANAF Engineering.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="value-card"><div class="vc-icon"><i class="fas fa-lightbulb"></i></div><h4>Innovation</h4><p>Embracing modern technology and creative thinking to deliver unique engineering solutions.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="value-card"><div class="vc-icon"><i class="fas fa-award"></i></div><h4>Quality</h4><p>Uncompromising commitment to premium materials, expert craftsmanship and rigorous standards.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="value-card"><div class="vc-icon"><i class="fas fa-handshake"></i></div><h4>Integrity</h4><p>Transparent, honest and ethical business practices in every client relationship.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="value-card"><div class="vc-icon"><i class="fas fa-users"></i></div><h4>Client Focus</h4><p>Your aspirations drive our work — we listen, understand and deliver exactly what you need.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-trophy"></i> Milestones</span><h2>Our <span class="grad">Achievements</span></h2><p>Numbers that reflect our commitment to excellence and client satisfaction.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="0"><div class="achievement-card"><div class="ac-icon"><i class="fas fa-building"></i></div><div class="ac-num"><span class="counter" data-target="250">0</span>+</div><div class="ac-label">Projects Completed</div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100"><div class="achievement-card"><div class="ac-icon"><i class="fas fa-smile"></i></div><div class="ac-num"><span class="counter" data-target="180">0</span>+</div><div class="ac-label">Satisfied Clients</div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200"><div class="achievement-card"><div class="ac-icon"><i class="fas fa-user-tie"></i></div><div class="ac-num"><span class="counter" data-target="45">0</span>+</div><div class="ac-label">Expert Engineers</div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300"><div class="achievement-card"><div class="ac-icon"><i class="fas fa-medal"></i></div><div class="ac-num"><span class="counter" data-target="15">0</span>+</div><div class="ac-label">Industry Awards</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-stream"></i> Our Journey</span><h2>Company <span class="grad">Timeline</span></h2><p>Key milestones that shaped MANAF Engineering into the company it is today.</p></div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">2012</div><h4>Foundation</h4><p>MANAF Engineering founded with a vision to bring international engineering standards to Bangladesh.</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">2015</div><h4>Expansion into Water Features</h4><p>Added water fountains, musical fountains and dancing fountains to our service portfolio.</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">2018</div><h4>Wellness Division Launched</h4><p>Started manufacturing and installing Jacuzzi, steam room and sauna systems for premium clients.</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">2021</div><h4>Water Park & Theme Park Projects</h4><p>Completed our first large-scale water park project, establishing leadership in recreational engineering.</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="ti-dot"></div><div class="ti-content"><div class="ti-num">2024</div><h4>250+ Projects Milestone</h4><p>Crossed 250 completed projects with 180+ satisfied clients across Bangladesh.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow green"><i class="fas fa-users-cog"></i> Meet The Experts</span><h2>Our Professional <span class="grad">Team</span></h2><p>Skilled engineers, designers and technicians who bring your vision to life.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="team-card"><div class="tc-img"><img src="assets/images/team/team-1.jpg" alt="Team Member" onerror="imgError(this,'Team Member');"><div class="tc-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div><div class="tc-info"><h5>Md. Manaf Hossain</h5><span>Founder & Chief Engineer</span></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="team-card"><div class="tc-img"><img src="assets/images/team/team-2.jpg" alt="Team Member" onerror="imgError(this,'Team Member');"><div class="tc-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div><div class="tc-info"><h5>Sadia Rahman</h5><span>Lead Design Architect</span></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="team-card"><div class="tc-img"><img src="assets/images/team/team-3.jpg" alt="Team Member" onerror="imgError(this,'Team Member');"><div class="tc-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div><div class="tc-info"><h5>Arif Hossain</h5><span>Project Manager</span></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="team-card"><div class="tc-img"><img src="assets/images/team/team-4.jpg" alt="Team Member" onerror="imgError(this,'Team Member');"><div class="tc-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div><div class="tc-info"><h5>Fariha Khan</h5><span>Hydraulics Engineer</span></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="section-head text-start" style="margin-bottom:24px"><span class="eyebrow"><i class="fas fa-star"></i> Why Choose MANAF</span><h2>Excellence in Every <span class="grad">Detail</span></h2></div>
+          <ul class="why-list">
+            <li><div class="wl-icon"><i class="fas fa-check-circle"></i></div><div><h5>12+ Years of Proven Experience</h5><p>A decade of successful projects across Bangladesh.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-globe"></i></div><div><h5>International Standard Solutions</h5><p>Engineering that meets global quality benchmarks.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-cogs"></i></div><div><h5>End-to-End Service Coverage</h5><p>Design, supply, installation, maintenance — all under one roof.</p></div></li>
+            <li><div class="wl-icon"><i class="fas fa-headset"></i></div><div><h5>24/7 Customer Support</h5><p>Always available for maintenance, repairs and consultations.</p></div></li>
+          </ul>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="why-img">
+            <img src="assets/images/hero/why-choose-2.jpg" alt="Why Choose Us" onerror="imgError(this,'Why Choose Us');">
+            <div class="why-exp"><div class="num">A+</div><div class="txt"><strong>Quality Rating</strong><span>Verified by Client Reviews</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Let's Build Your Next Project Together</h2><p>Join 180+ satisfied clients who trusted MANAF Engineering with their visions.</p><div class="cta-btns"><a href="#contact" data-page="contact" class="btn-x btn-secondary-x"><i class="fas fa-comments"></i> Get Started</a><a href="tel:+8801714302032" class="btn-x btn-outline-x"><i class="fas fa-phone"></i> Call Now</a></div></div></div>
+  </section>
+</main>
+
+<!-- SERVICES PAGE -->
+<main class="page" id="page-services">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-tools"></i> Complete Engineering Solutions</span><h2>Premium Services We <span class="grad">Offer</span></h2><p>From luxury swimming pools to complete water parks — explore our comprehensive range of engineering services.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-1.jpg" alt="Swimming Pool" onerror="imgError(this,'Swimming Pool');"></div><span class="sc-tag">Popular</span><div class="sc-icon"><i class="fas fa-swimming-pool"></i></div><div class="sc-body"><h4>Swimming Pool</h4><p>Custom-designed residential and commercial pools with premium filtration and LED systems.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-2.jpg" alt="Wave Pool" onerror="imgError(this,'Wave Pool');"></div><div class="sc-icon"><i class="fas fa-water"></i></div><div class="sc-body"><h4>Wave Pool</h4><p>Engineered wave pools for water parks with realistic wave generation technology.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-3.jpg" alt="Water Fountain" onerror="imgError(this,'Water Fountain');"></div><span class="sc-tag">Featured</span><div class="sc-icon"><i class="fas fa-fan"></i></div><div class="sc-body"><h4>Water Fountain</h4><p>Architectural and decorative water fountains for plazas, gardens and commercial spaces.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-4.jpg" alt="Water Fountain System" onerror="imgError(this,'Fountain System');"></div><div class="sc-icon"><i class="fas fa-stream"></i></div><div class="sc-body"><h4>Water Fountain System</h4><p>Complete fountain systems with pumps, nozzles, lighting and control panels.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-5.jpg" alt="Musical Water Fountain" onerror="imgError(this,'Musical Fountain');"></div><span class="sc-tag">Premium</span><div class="sc-icon"><i class="fas fa-music"></i></div><div class="sc-body"><h4>Musical Water Fountain</h4><p>Synchronized musical fountains with programmable water dance and dynamic lighting.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-6.jpg" alt="Dancing Water Fountain" onerror="imgError(this,'Dancing Fountain');"></div><div class="sc-icon"><i class="fas fa-walking"></i></div><div class="sc-body"><h4>Dancing Water Fountain</h4><p>Dynamic dancing water displays choreographed to music and lighting effects.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-7.jpg" alt="Water Treatment" onerror="imgError(this,'Water Treatment');"></div><div class="sc-icon"><i class="fas fa-tint"></i></div><div class="sc-body"><h4>Water Treatment</h4><p>Advanced filtration, purification and chemical treatment for pools and fountains.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-8.jpg" alt="Waterproofing Solution" onerror="imgError(this,'Waterproofing');"></div><div class="sc-icon"><i class="fas fa-shield-alt"></i></div><div class="sc-body"><h4>Waterproofing Solution</h4><p>Professional waterproofing for pools, tanks, basements and structural surfaces.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-9.jpg" alt="Koi Pond Landscape" onerror="imgError(this,'Koi Pond');"></div><div class="sc-icon"><i class="fas fa-fish"></i></div><div class="sc-body"><h4>Koi Pond Landscape</h4><p>Beautiful Koi ponds with filtration systems integrated into serene landscapes.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-10.jpg" alt="Vertical Garden" onerror="imgError(this,'Vertical Garden');"></div><div class="sc-icon"><i class="fas fa-tree"></i></div><div class="sc-body"><h4>Vertical Garden</h4><p>Living vertical gardens that transform any wall into a lush, green focal point.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-11.jpg" alt="Water Park" onerror="imgError(this,'Water Park');"></div><span class="sc-tag">Large Scale</span><div class="sc-icon"><i class="fas fa-umbrella-beach"></i></div><div class="sc-body"><h4>Water Park</h4><p>Complete water park design and construction with slides, wave pools and splash zones.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="service-card-x"><div class="sc-img"><img src="assets/images/services/service-12.jpg" alt="Theme Park" onerror="imgError(this,'Theme Park');"></div><div class="sc-icon"><i class="fas fa-magic"></i></div><div class="sc-body"><h4>Theme Park & More</h4><p>Theme parks, Jhorna, Jacuzzi, steam, sauna, 3D models and engineering consultancy.</p><a href="#contact" data-page="contact" class="sc-link">Read More <i class="fas fa-arrow-right"></i></a></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow green"><i class="fas fa-stream"></i> Our Workflow</span><h2>How We <span class="grad">Deliver</span></h2><p>A structured process ensuring quality, transparency and timely delivery.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="feature-card text-center"><div class="fc-icon mx-auto"><i class="fas fa-phone"></i></div><h4>1. Consultation</h4><p>Free site visit, requirement analysis and feasibility discussion.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="feature-card text-center"><div class="fc-icon mx-auto"><i class="fas fa-pencil-ruler"></i></div><h4>2. Design</h4><p>3D models, technical drawings and detailed project proposal.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="feature-card text-center"><div class="fc-icon mx-auto"><i class="fas fa-hammer"></i></div><h4>3. Construction</h4><p>Skilled execution with premium materials and strict quality control.</p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="feature-card text-center"><div class="fc-icon mx-auto"><i class="fas fa-rocket"></i></div><h4>4. Handover</h4><p>Testing, commissioning, training and ongoing maintenance support.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section"><div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Need a Custom Service?</h2><p>Tell us about your project and we'll craft a tailored engineering solution for you.</p><div class="cta-btns"><a href="#contact" data-page="contact" class="btn-x btn-secondary-x"><i class="fas fa-envelope"></i> Get Free Quote</a><a href="tel:+8801714302032" class="btn-x btn-outline-x"><i class="fas fa-phone"></i> Call Expert</a></div></div></div></section>
+</main>
+
+<!-- PROJECTS PAGE -->
+<main class="page" id="page-projects">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-images"></i> Portfolio</span><h2>Featured <span class="grad">Project Showcase</span></h2><p>Explore our diverse portfolio of completed engineering projects across Bangladesh.</p></div>
+      <div class="project-filter" data-aos="fade-up">
+        <button class="active" data-filter="all">All Projects</button><button data-filter="pool">Swimming Pool</button><button data-filter="fountain">Water Fountain</button><button data-filter="musical">Musical Fountain</button><button data-filter="jacuzzi">Jacuzzi</button><button data-filter="sauna">Steam & Sauna</button><button data-filter="waterpark">Water Park</button><button data-filter="landscape">Landscape</button>
+      </div>
+      <div class="row g-4" id="projectsGrid">
+        <div class="col-md-6 col-lg-4 project-item" data-cat="pool" data-aos="fade-up" data-aos-delay="0"><div class="project-card" data-project="1"><img src="assets/images/projects/project-1.jpg" alt="Project" onerror="imgError(this,'Project 1');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Swimming Pool</span><h4>Luxury Residential Pool</h4><p>Gulshan, Dhaka • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="fountain" data-aos="fade-up" data-aos-delay="100"><div class="project-card" data-project="2"><img src="assets/images/projects/project-2.jpg" alt="Project" onerror="imgError(this,'Project 2');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Fountain</span><h4>Plaza Centerpiece Fountain</h4><p>Chittagong • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="musical" data-aos="fade-up" data-aos-delay="200"><div class="project-card" data-project="3"><img src="assets/images/projects/project-3.jpg" alt="Project" onerror="imgError(this,'Project 3');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Musical Fountain</span><h4>Musical Dancing Fountain</h4><p>Cox's Bazar • 2023</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="jacuzzi" data-aos="fade-up" data-aos-delay="0"><div class="project-card" data-project="4"><img src="assets/images/projects/project-4.jpg" alt="Project" onerror="imgError(this,'Project 4');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Jacuzzi</span><h4>Premium Jacuzzi Suite</h4><p>Banani, Dhaka • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="sauna" data-aos="fade-up" data-aos-delay="100"><div class="project-card" data-project="5"><img src="assets/images/projects/project-5.jpg" alt="Project" onerror="imgError(this,'Project 5');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Steam & Sauna</span><h4>Wellness Spa Center</h4><p>Dhanmondi, Dhaka • 2023</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="waterpark" data-aos="fade-up" data-aos-delay="200"><div class="project-card" data-project="6"><img src="assets/images/projects/project-6.jpg" alt="Project" onerror="imgError(this,'Project 6');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Park</span><h4>Family Water Park</h4><p>Gazipur • 2023</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="landscape" data-aos="fade-up" data-aos-delay="0"><div class="project-card" data-project="7"><img src="assets/images/projects/project-7.jpg" alt="Project" onerror="imgError(this,'Project 7');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Landscape</span><h4>Koi Pond & Vertical Garden</h4><p>Uttara, Dhaka • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="pool" data-aos="fade-up" data-aos-delay="100"><div class="project-card" data-project="8"><img src="assets/images/projects/project-8.jpg" alt="Project" onerror="imgError(this,'Project 8');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Swimming Pool</span><h4>Hotel Infinity Pool</h4><p>Sylhet • 2023</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="fountain" data-aos="fade-up" data-aos-delay="200"><div class="project-card" data-project="9"><img src="assets/images/projects/project-9.jpg" alt="Project" onerror="imgError(this,'Project 9');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Fountain</span><h4>Garden Waterfall Feature</h4><p>Comilla • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="musical" data-aos="fade-up" data-aos-delay="0"><div class="project-card" data-project="10"><img src="assets/images/projects/project-10.jpg" alt="Project" onerror="imgError(this,'Project 10');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Musical Fountain</span><h4>Shopping Mall Fountain Show</h4><p>Dhaka • 2024</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="waterpark" data-aos="fade-up" data-aos-delay="100"><div class="project-card" data-project="11"><img src="assets/images/projects/project-11.jpg" alt="Project" onerror="imgError(this,'Project 11');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Park</span><h4>Wave Pool Adventure</h4><p>Khulna • 2023</p></div></div></div>
+        <div class="col-md-6 col-lg-4 project-item" data-cat="landscape" data-aos="fade-up" data-aos-delay="200"><div class="project-card" data-project="12"><img src="assets/images/projects/project-12.jpg" alt="Project" onerror="imgError(this,'Project 12');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Landscape</span><h4>Resort Vertical Garden</h4><p>Bogra • 2024</p></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow green"><i class="fas fa-exchange-alt"></i> Transformations</span><h2>Before & <span class="grad">After</span></h2><p>Witness the remarkable transformations we've engineered for our clients.</p></div>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right"><div class="why-img" style="height:400px"><img src="assets/images/projects/before-1.jpg" alt="Before" onerror="imgError(this,'BEFORE');"><div class="why-exp" style="background:rgba(239,68,68,.85)"><div class="num"><i class="fas fa-hammer"></i></div><div class="txt"><strong>BEFORE</strong><span>Empty rooftop space</span></div></div></div></div>
+        <div class="col-md-6" data-aos="fade-left"><div class="why-img" style="height:400px"><img src="assets/images/projects/after-1.jpg" alt="After" onerror="imgError(this,'AFTER');"><div class="why-exp" style="background:rgba(123,196,0,.85);color:var(--dark-navy)"><div class="num"><i class="fas fa-check"></i></div><div class="txt"><strong>AFTER</strong><span>Luxury rooftop pool</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container-fluid px-4 px-lg-5">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-clock"></i> Latest Work</span><h2>Recent <span class="grad">Projects</span></h2><p>Our most recent engineering accomplishments.</p></div>
+      <div class="swiper recent-projects-slider" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="project-card" data-project="1"><img src="assets/images/projects/project-1.jpg" alt="Project" onerror="imgError(this,'Project 1');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Swimming Pool</span><h4>Gulshan Luxury Pool</h4></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="2"><img src="assets/images/projects/project-2.jpg" alt="Project" onerror="imgError(this,'Project 2');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Musical Fountain</span><h4>Mall Fountain Show</h4></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="3"><img src="assets/images/projects/project-3.jpg" alt="Project" onerror="imgError(this,'Project 3');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Water Park</span><h4>Family Water Park</h4></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="4"><img src="assets/images/projects/project-4.jpg" alt="Project" onerror="imgError(this,'Project 4');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Jacuzzi</span><h4>Wellness Suite</h4></div></div></div>
+          <div class="swiper-slide"><div class="project-card" data-project="5"><img src="assets/images/projects/project-5.jpg" alt="Project" onerror="imgError(this,'Project 5');"><div class="pc-view"><i class="fas fa-expand"></i></div><div class="pc-info"><span class="pc-cat">Landscape</span><h4>Koi Pond Garden</h4></div></div></div>
+        </div>
+        <div class="swiper-button-next"></div><div class="swiper-button-prev"></div><div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section"><div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Want a Project Like These?</h2><p>Let our expert team bring your vision to life. Get a free consultation today.</p><div class="cta-btns"><a href="#contact" data-page="contact" class="btn-x btn-secondary-x"><i class="fas fa-comments"></i> Start Your Project</a></div></div></div></section>
+</main>
+
+<!-- PRODUCTS PAGE -->
+<main class="page" id="page-products">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-shopping-bag"></i> Equipment & Supplies</span><h2>Premium <span class="grad">Products</span> Collection</h2><p>High-quality pool, fountain and wellness equipment — imported, wholesaled and retailed by MANAF Engineering.</p></div>
+      <div class="project-filter" data-aos="fade-up">
+        <button class="active" data-filter="all">All Products</button><button data-filter="pool">Pool Equipment</button><button data-filter="fountain">Fountain Equipment</button><button data-filter="wellness">Wellness Equipment</button><button data-filter="treatment">Treatment</button>
+      </div>
+      <div class="row g-4" id="productsGrid">
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="0"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-1.jpg" alt="Pool Pump" onerror="imgError(this,'Pool Pumps');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>Pool Pumps</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.8</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="50"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-2.jpg" alt="Sand Filter" onerror="imgError(this,'Sand Filters');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>Sand Filters</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.7</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="100"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">New</span><img src="assets/images/products/product-3.jpg" alt="LED Lights" onerror="imgError(this,'LED Pool Lights');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>LED Pool Lights</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.9</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="fountain" data-aos="fade-up" data-aos-delay="150"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-4.jpg" alt="Fountain Nozzles" onerror="imgError(this,'Fountain Nozzles');"></div><div class="pc-body-x"><span class="pc-cat">Fountain Equipment</span><h5>Fountain Nozzles</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.8</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="fountain" data-aos="fade-up" data-aos-delay="0"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">Featured</span><img src="assets/images/products/product-5.jpg" alt="Fountain Lights" onerror="imgError(this,'Fountain Lights');"></div><div class="pc-body-x"><span class="pc-cat">Fountain Equipment</span><h5>Fountain Lights</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.9</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="50"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-6.jpg" alt="Drain Covers" onerror="imgError(this,'Drain Covers');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>Drain Covers</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.6</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="100"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-7.jpg" alt="Vacuum Heads" onerror="imgError(this,'Vacuum Heads');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>Vacuum Heads</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.7</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="pool" data-aos="fade-up" data-aos-delay="150"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-8.jpg" alt="Pool Brushes" onerror="imgError(this,'Pool Brushes');"></div><div class="pc-body-x"><span class="pc-cat">Pool Equipment</span><h5>Pool Brushes</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.5</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="treatment" data-aos="fade-up" data-aos-delay="0"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">New</span><img src="assets/images/products/product-9.jpg" alt="Testing Kits" onerror="imgError(this,'Testing Kits');"></div><div class="pc-body-x"><span class="pc-cat">Treatment</span><h5>Testing Kits</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.8</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="treatment" data-aos="fade-up" data-aos-delay="50"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">In Stock</span><img src="assets/images/products/product-10.jpg" alt="Water Treatment" onerror="imgError(this,'Treatment Equipment');"></div><div class="pc-body-x"><span class="pc-cat">Treatment</span><h5>Water Treatment Equipment</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.9</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="wellness" data-aos="fade-up" data-aos-delay="100"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">Premium</span><img src="assets/images/products/product-11.jpg" alt="Sauna Equipment" onerror="imgError(this,'Sauna Equipment');"></div><div class="pc-body-x"><span class="pc-cat">Wellness Equipment</span><h5>Sauna Equipment</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 5.0</span></div></div></div></div>
+        <div class="col-6 col-md-4 col-lg-3 product-item" data-cat="wellness" data-aos="fade-up" data-aos-delay="150"><div class="product-card"><div class="pc-img-x"><span class="pc-badge">Premium</span><img src="assets/images/products/product-12.jpg" alt="Steam Equipment" onerror="imgError(this,'Steam Equipment');"></div><div class="pc-body-x"><span class="pc-cat">Wellness Equipment</span><h5>Steam Equipment</h5><div class="pc-foot"><a href="#contact" data-page="contact"><i class="fas fa-shopping-cart"></i> Inquiry</a><span class="pc-star"><i class="fas fa-star"></i> 4.9</span></div></div></div></div>
+      </div>
+      <div class="text-center mt-5" data-aos="fade-up"><p style="color:var(--gray-500);margin-bottom:20px">Showing 12 of 20 products. Contact us for our complete catalog.</p><a href="#contact" data-page="contact" class="btn-x btn-primary-x">Request Full Catalog <i class="fas fa-download"></i></a></div>
+    </div>
+  </section>
+  <section class="cta-section"><div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Need Bulk Orders or Wholesale Pricing?</h2><p>We are importers, wholesalers and retailers of premium pool, fountain and wellness equipment.</p><div class="cta-btns"><a href="https://wa.me/8801714302032" class="btn-x btn-secondary-x"><i class="fab fa-whatsapp"></i> WhatsApp Us</a><a href="#contact" data-page="contact" class="btn-x btn-outline-x"><i class="fas fa-envelope"></i> Send Inquiry</a></div></div></div></section>
+</main>
+
+<!-- GALLERY PAGE -->
+<main class="page" id="page-gallery">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-images"></i> Visual Showcase</span><h2>Our <span class="grad">Gallery</span></h2><p>A curated collection of moments from our engineering projects — pools, fountains, landscapes and more.</p></div>
+      <div class="project-filter" data-aos="fade-up">
+        <button class="active" data-filter="all">All</button><button data-filter="pool">Swimming Pool</button><button data-filter="fountain">Fountain</button><button data-filter="wellness">Wellness</button><button data-filter="landscape">Landscape</button><button data-filter="waterpark">Water Park</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item gallery-filter-item" data-cat="pool" data-aos="fade-up"><img src="assets/images/gallery/gallery-1.jpg" alt="Gallery" onerror="imgError(this,'Swimming Pool');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Swimming Pool</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="fountain" data-aos="fade-up"><img src="assets/images/gallery/gallery-2.jpg" alt="Gallery" onerror="imgError(this,'Fountain');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Fountain</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="landscape" data-aos="fade-up"><img src="assets/images/gallery/gallery-3.jpg" alt="Gallery" onerror="imgError(this,'Landscape');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Landscape</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="wellness" data-aos="fade-up"><img src="assets/images/gallery/gallery-4.jpg" alt="Gallery" onerror="imgError(this,'Wellness');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Wellness</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="pool" data-aos="fade-up"><img src="assets/images/gallery/gallery-5.jpg" alt="Gallery" onerror="imgError(this,'Swimming Pool');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Swimming Pool</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="waterpark" data-aos="fade-up"><img src="assets/images/gallery/gallery-6.jpg" alt="Gallery" onerror="imgError(this,'Water Park');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Water Park</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="fountain" data-aos="fade-up"><img src="assets/images/gallery/gallery-7.jpg" alt="Gallery" onerror="imgError(this,'Musical Fountain');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Musical Fountain</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="landscape" data-aos="fade-up"><img src="assets/images/gallery/gallery-8.jpg" alt="Gallery" onerror="imgError(this,'Vertical Garden');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Vertical Garden</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="wellness" data-aos="fade-up"><img src="assets/images/gallery/gallery-9.jpg" alt="Gallery" onerror="imgError(this,'Sauna Room');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Sauna Room</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="pool" data-aos="fade-up"><img src="assets/images/gallery/gallery-10.jpg" alt="Gallery" onerror="imgError(this,'Infinity Pool');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Infinity Pool</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="fountain" data-aos="fade-up"><img src="assets/images/gallery/gallery-11.jpg" alt="Gallery" onerror="imgError(this,'Water Feature');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Water Feature</span></div>
+        <div class="gallery-item gallery-filter-item" data-cat="waterpark" data-aos="fade-up"><img src="assets/images/gallery/gallery-12.jpg" alt="Gallery" onerror="imgError(this,'Wave Pool');"><div class="gi-icon"><i class="fas fa-expand"></i></div><span class="gi-cat">Wave Pool</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section"><div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Like What You See?</h2><p>Let's create something equally stunning for your space. Get in touch today.</p><div class="cta-btns"><a href="#contact" data-page="contact" class="btn-x btn-secondary-x"><i class="fas fa-comments"></i> Start Your Project</a></div></div></div></section>
+</main>
+
+<!-- VIDEOS PAGE -->
+<main class="page" id="page-videos">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-play-circle"></i> Watch Our Work</span><h2>Working Project <span class="grad">Videos</span></h2><p>Experience our engineering solutions in motion — featuring YouTube, Facebook and project showcase videos.</p></div>
+      <div class="row g-4 mb-5">
+        <div class="col-12" data-aos="fade-up">
+          <div class="video-card" style="height:480px" data-video="assets/videos/project-video-1.mp4" data-type="local">
+            <span class="video-platform-tag local" style="padding:8px 16px;font-size:13px"><i class="fas fa-video"></i> Featured Project</span>
+            <img src="assets/images/projects/project-1.jpg" alt="Featured Video" onerror="imgError(this,'Featured Video');">
+            <div class="vc-play" style="width:90px;height:90px;font-size:32px"><i class="fas fa-play"></i></div>
+            <div class="vc-info"><span class="vc-cat">Swimming Pool Construction</span><h5 style="font-size:24px">Luxury Rooftop Pool — Complete Build Timelapse</h5></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-filter" data-aos="fade-up">
+        <button class="active" data-filter="all">All Videos</button><button data-filter="youtube">YouTube</button><button data-filter="facebook">Facebook</button><button data-filter="local">Project Videos</button>
+      </div>
+      <div class="row g-4" id="videosGrid">
+        <div class="col-md-6 col-lg-4 video-item" data-cat="local" data-aos="fade-up" data-aos-delay="0"><div class="video-card" data-video="assets/videos/project-video-2.mp4" data-type="local"><span class="video-platform-tag local"><i class="fas fa-video"></i> MP4</span><img src="assets/images/projects/project-2.jpg" alt="Video" onerror="imgError(this,'Pool Construction');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Swimming Pool</span><h5>Pool Construction Process</h5></div></div></div>
+        <div class="col-md-6 col-lg-4 video-item" data-cat="youtube" data-aos="fade-up" data-aos-delay="100"><div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-type="youtube"><span class="video-platform-tag"><i class="fab fa-youtube"></i> YouTube</span><img src="assets/images/projects/project-3.jpg" alt="Video" onerror="imgError(this,'Fountain Show');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Musical Fountain</span><h5>Fountain Night Show</h5></div></div></div>
+        <div class="col-md-6 col-lg-4 video-item" data-cat="facebook" data-aos="fade-up" data-aos-delay="200"><div class="video-card" data-video="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/facebook/videos/10153231379946729/" data-type="facebook"><span class="video-platform-tag fb"><i class="fab fa-facebook-f"></i> Facebook</span><img src="assets/images/projects/project-4.jpg" alt="Video" onerror="imgError(this,'Water Park');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Water Park</span><h5>Water Park Showcase</h5></div></div></div>
+        <div class="col-md-6 col-lg-4 video-item" data-cat="local" data-aos="fade-up" data-aos-delay="0"><div class="video-card" data-video="assets/videos/project-video-3.mp4" data-type="local"><span class="video-platform-tag local"><i class="fas fa-video"></i> MP4</span><img src="assets/images/projects/project-5.jpg" alt="Video" onerror="imgError(this,'Spa Installation');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Jacuzzi</span><h5>Spa Installation</h5></div></div></div>
+        <div class="col-md-6 col-lg-4 video-item" data-cat="youtube" data-aos="fade-up" data-aos-delay="100"><div class="video-card" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ" data-type="youtube"><span class="video-platform-tag"><i class="fab fa-youtube"></i> YouTube</span><img src="assets/images/projects/project-6.jpg" alt="Video" onerror="imgError(this,'Koi Pond Build');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Landscape</span><h5>Koi Pond Build</h5></div></div></div>
+        <div class="col-md-6 col-lg-4 video-item" data-cat="facebook" data-aos="fade-up" data-aos-delay="200"><div class="video-card" data-video="https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/facebook/videos/10153231379946729/" data-type="facebook"><span class="video-platform-tag fb"><i class="fab fa-facebook-f"></i> Facebook</span><img src="assets/images/projects/project-7.jpg" alt="Video" onerror="imgError(this,'Wellness Room');"><div class="vc-play"><i class="fas fa-play"></i></div><div class="vc-info"><span class="vc-cat">Steam & Sauna</span><h5>Wellness Room Tour</h5></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section"><div class="container"><div class="cta-content" data-aos="zoom-in"><h2>Want to See More?</h2><p>Subscribe to our YouTube channel and follow us on Facebook for the latest project videos.</p><div class="cta-btns"><a href="https://www.youtube.com" class="btn-x btn-secondary-x"><i class="fab fa-youtube"></i> YouTube Channel</a><a href="https://www.facebook.com" class="btn-x btn-outline-x"><i class="fab fa-facebook-f"></i> Facebook Page</a></div></div></div></section>
+</main>
+
+<!-- CONTACT PAGE -->
+<main class="page" id="page-contact">
+  <section>
+    <div class="container">
+      <div class="section-head" data-aos="fade-up"><span class="eyebrow"><i class="fas fa-headset"></i> Get In Touch</span><h2>Let's Start a <span class="grad">Conversation</span></h2><p>Have a project in mind? We'd love to hear from you. Reach out through any of these channels.</p></div>
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0"><div class="contact-info-card"><div class="cic-icon"><i class="fas fa-phone"></i></div><h5>Call Us</h5><p><a href="tel:+8801714302032">+8801714302032</a></p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100"><div class="contact-info-card"><div class="cic-icon" style="background:linear-gradient(135deg,#25D366,#128C7E)"><i class="fab fa-whatsapp"></i></div><h5>WhatsApp</h5><p><a href="https://wa.me/8801714302032">+8801714302032</a></p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200"><div class="contact-info-card"><div class="cic-icon"><i class="fas fa-envelope"></i></div><h5>Email Us</h5><p><a href="mailto:manafegr@gmail.com">manafegr@gmail.com</a></p></div></div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300"><div class="contact-info-card"><div class="cic-icon"><i class="fas fa-map-marker-alt"></i></div><h5>Visit Us</h5><p>39/12 East Hajipara, Rampura, Dhaka-1219</p></div></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-7" data-aos="fade-right">
+          <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md)">
+            <h3 style="font-size:24px;margin-bottom:8px">Send Us a Message</h3>
+            <p style="color:var(--gray-500);margin-bottom:30px">Fill out the form below and we'll get back to you within 24 hours.</p>
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6"><input type="text" class="form-control-x" placeholder="Your Name *" required></div>
+                <div class="col-md-6"><input type="email" class="form-control-x" placeholder="Email Address *" required></div>
+                <div class="col-md-6"><input type="tel" class="form-control-x" placeholder="Phone Number *" required></div>
+                <div class="col-md-6"><select class="form-control-x" required><option value="">Select Service *</option><option>Swimming Pool</option><option>Water Fountain</option><option>Musical Fountain</option><option>Jacuzzi</option><option>Steam & Sauna</option><option>Water Park</option><option>Landscape</option><option>Engineering Consultancy</option><option>Other</option></select></div>
+                <div class="col-12"><input type="text" class="form-control-x" placeholder="Project Subject"></div>
+                <div class="col-12"><textarea class="form-control-x" placeholder="Tell us about your project... *" required></textarea></div>
+                <div class="col-12"><button type="submit" class="btn-x btn-primary-x w-100" style="justify-content:center;padding:16px"><i class="fas fa-paper-plane"></i> Send Message</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-5" data-aos="fade-left">
+          <div style="background:linear-gradient(135deg,var(--dark-navy),var(--primary));border-radius:var(--radius-lg);padding:40px;color:#fff;height:100%">
+            <h3 style="color:#fff;font-size:22px;margin-bottom:8px">Request a Quote</h3>
+            <p style="color:rgba(255,255,255,.7);margin-bottom:30px">Quick quote request form for fast response.</p>
+            <form id="quoteForm">
+              <div class="d-flex flex-column gap-3">
+                <input type="text" class="form-control-x" placeholder="Full Name" required style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff">
+                <input type="tel" class="form-control-x" placeholder="Phone Number" required style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff">
+                <select class="form-control-x" required style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff"><option value="" style="color:#000">Project Type</option><option style="color:#000">Residential Pool</option><option style="color:#000">Commercial Pool</option><option style="color:#000">Water Fountain</option><option style="color:#000">Wellness Suite</option><option style="color:#000">Water Park</option><option style="color:#000">Landscape</option></select>
+                <input type="text" class="form-control-x" placeholder="Approx. Budget" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff">
+                <textarea class="form-control-x" placeholder="Project Details" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;min-height:90px"></textarea>
+                <button type="submit" class="btn-x btn-secondary-x w-100" style="justify-content:center;padding:16px"><i class="fas fa-calculator"></i> Get Quote</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5" data-aos="fade-right">
+          <div class="biz-hours" style="margin-bottom:24px">
+            <h5><i class="fas fa-clock"></i> Business Hours</h5>
+            <div class="bh-row"><span class="bh-day">Saturday - Thursday</span><span class="bh-time">9:00 AM - 7:00 PM</span></div>
+            <div class="bh-row"><span class="bh-day">Friday</span><span class="bh-time">3:00 PM - 7:00 PM</span></div>
+            <div class="bh-row closed"><span class="bh-day">Public Holidays</span><span class="bh-time">Closed</span></div>
+          </div>
+          <div class="biz-hours">
+            <h5><i class="fas fa-info-circle"></i> Emergency Support</h5>
+            <p style="font-size:14px;color:var(--gray-500);margin-bottom:14px">24/7 emergency support available for existing clients. Call our hotline for urgent maintenance.</p>
+            <a href="tel:+8801714302032" class="btn-x btn-primary-x w-100" style="justify-content:center"><i class="fas fa-phone"></i> +8801714302032</a>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="contact-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.0414225953146!2d90.4255!3d23.7561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQ1JzIxLjkiTiA5MMKwMjUnMzEuOCJF!5e0!3m2!1sen!2sbd!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+    <img src="assets/logo/logo.png" alt="MANAF Engineering" class="footer-logo">
+</div>
+          <div class="footer-about">
+            <p>MANAF Engineering is Bangladesh's trusted provider of swimming pools, water fountains, wellness systems and recreational engineering solutions. Design • Develop • Build.</p>
+            <div class="footer-social">
+              <a href="https://www.facebook.com/manafengineering" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="https://www.youtube.com/manafengineering" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="https://www.instagram.com/manafengineering/" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/manafengineering" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://wa.me/8801714302032" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#home" data-page="home"><i class="fas fa-chevron-right"></i> Home</a><a href="#about" data-page="about"><i class="fas fa-chevron-right"></i> About Us</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Services</a><a href="#projects" data-page="projects"><i class="fas fa-chevron-right"></i> Projects</a><a href="#products" data-page="products"><i class="fas fa-chevron-right"></i> Products</a><a href="#gallery" data-page="gallery"><i class="fas fa-chevron-right"></i> Gallery</a><a href="#videos" data-page="videos"><i class="fas fa-chevron-right"></i> Videos</a><a href="#contact" data-page="contact"><i class="fas fa-chevron-right"></i> Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h4>Our Services</h4>
+          <div class="footer-links">
+            <a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Swimming Pool</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Water Fountain</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Musical Fountain</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Jacuzzi & Spa</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Steam & Sauna</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Water Park</a><a href="#services" data-page="services"><i class="fas fa-chevron-right"></i> Landscape</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4>Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> <span>39/12 East Hajipara, Rampura, Dhaka-1219, Bangladesh</span></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+8801714302032">+8801714302032</a></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8801714302032">+8801714302032</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:manafegr@gmail.com">manafegr@gmail.com</a></li>
+          </ul>
+          <div class="footer-newsletter" style="margin-top:24px">
+            <h4 style="font-size:15px;margin-bottom:12px">Newsletter</h4>
+            <p>Subscribe for project updates and offers.</p>
+            <form class="news-form" onsubmit="return false"><input type="email" placeholder="Your email"><button type="submit"><i class="fas fa-paper-plane"></i></button></form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 MANAF Engineering. All rights reserved. | Design • Develop • Build</div>
+      <div>Developed with <i class="fas fa-heart" style="color:var(--secondary)"></i> for Engineering Excellence</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801714302032" class="whatsapp-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<div class="lightbox" id="lightbox"><button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button><button class="lb-nav lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button><img src="" alt="Lightbox" id="lbImg"><button class="lb-nav lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button><div class="lb-caption" id="lbCaption"></div></div>
+<div class="video-modal" id="videoModal"><div class="vm-container"><button class="vm-close" id="vmClose"><i class="fas fa-times"></i></button><div class="vm-frame" id="vmFrame"></div></div></div>
+<div class="project-popup" id="projectPopup"><div class="pp-box"><button class="pp-close" id="ppClose"><i class="fas fa-times"></i></button><img src="" alt="Project" class="pp-img" id="ppImg"><div class="pp-body"><span class="pp-cat" id="ppCat"></span><h3 id="ppTitle"></h3><p id="ppDesc"></p><div class="pp-meta"><div class="pm-item"><span>Location</span><strong id="ppLoc"></strong></div><div class="pm-item"><span>Year</span><strong id="ppYear"></strong></div><div class="pm-item"><span>Category</span><strong id="ppCategory"></strong></div></div><a href="#contact" data-page="contact" class="btn-x btn-primary-x"><i class="fas fa-comments"></i> Discuss Similar Project</a></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Image Fallback Function - Prevents broken image icons
+function imgError(img, text) {
+    img.onerror = null;
+    var c1 = '#04142C';
+    var c2 = '#0E73B8';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:'+c1+'"/><stop offset="100%" style="stop-color:'+c2+'"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" font-family="Arial" font-size="18" fill="rgba(255,255,255,0.8)" text-anchor="middle" dy=".3em">'+text+'</text></svg>';
+    img.src = 'data:image/svg+xml;charset=utf8,' + encodeURIComponent(svg);
+    img.style.objectFit = 'cover';
+}
+
+// Preloader Logic with Fallback
+window.addEventListener('load', function() {
+    setTimeout(hidePreloader, 1200);
+});
+// Fallback in case 'load' doesn't fire properly
+setTimeout(hidePreloader, 2500);
+
+function hidePreloader() {
+    var preloader = document.getElementById('preloader');
+    if (preloader && !preloader.classList.contains('hidden')) {
+        preloader.classList.add('hidden');
+        document.body.classList.remove('no-scroll');
+        AOS.init({ duration: 800, once: true, offset: 80, easing: 'ease-out-cubic' });
+        initCounters();
+        initPageSliders();
+    }
+}
+document.body.classList.add('no-scroll');
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+  const backTop = document.getElementById('backTop');
+  if (window.scrollY > 400) backTop.classList.add('show');
+  else backTop.classList.remove('show');
+});
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Page Router
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll(`[data-page="${page}"]`).forEach(a => a.classList.add('active'));
+    history.replaceState(null, '', '#' + page);
+    closeMobileMenu();
+    setTimeout(() => AOS.refresh(), 100);
+    setTimeout(() => initPageSliders(page), 200);
+  }
+}
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-page]');
+  if (link) {
+    e.preventDefault();
+    navigateTo(link.getAttribute('data-page'));
+  }
+});
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById('page-' + hash)) navigateTo(hash);
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobileMenu');
+const menuOverlay = document.getElementById('menuOverlay');
+function openMobileMenu() { mobileMenu.classList.add('open'); menuOverlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeMobileMenu() { mobileMenu.classList.remove('open'); menuOverlay.classList.remove('show'); document.body.style.overflow = ''; }
+document.getElementById('menuToggle').addEventListener('click', openMobileMenu);
+document.getElementById('mmClose').addEventListener('click', closeMobileMenu);
+menuOverlay.addEventListener('click', closeMobileMenu);
+
+// Hero Particles
+class ParticleSystem {
+  constructor(canvas) {
+    this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.particles = []; this.mouse = { x: null, y: null, radius: 150 };
+    this.resize(); this.init(); this.animate();
+    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); this.mouse.x = e.clientX - rect.left; this.mouse.y = e.clientY - rect.top; });
+    window.addEventListener('mouseout', () => { this.mouse.x = null; this.mouse.y = null; });
+  }
+  resize() { this.canvas.width = this.canvas.offsetWidth; this.canvas.height = this.canvas.offsetHeight; }
+  init() {
+    this.particles = []; const count = Math.min(120, Math.floor(this.canvas.width / 12));
+    for (let i = 0; i < count; i++) { this.particles.push({ x: Math.random() * this.canvas.width, y: Math.random() * this.canvas.height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, size: Math.random() * 2.5 + 0.5, color: Math.random() > 0.5 ? '14,115,184' : '123,196,0' }); }
+  }
+  animate() {
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.particles.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
+      if (this.mouse.x !== null) { const dx = p.x - this.mouse.x; const dy = p.y - this.mouse.y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < this.mouse.radius) { const force = (this.mouse.radius - dist) / this.mouse.radius; p.x += (dx / dist) * force * 2; p.y += (dy / dist) * force * 2; } }
+      this.ctx.beginPath(); this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); this.ctx.fillStyle = `rgba(${p.color},0.8)`; this.ctx.shadowBlur = 10; this.ctx.shadowColor = `rgba(${p.color},0.5)`; this.ctx.fill();
+      for (let j = i + 1; j < this.particles.length; j++) { const p2 = this.particles[j]; const dx = p.x - p2.x; const dy = p.y - p2.y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < 130) { this.ctx.beginPath(); this.ctx.strokeStyle = `rgba(${p.color},${0.15 * (1 - dist / 130)})`; this.ctx.lineWidth = 0.6; this.ctx.shadowBlur = 0; this.ctx.moveTo(p.x, p.y); this.ctx.lineTo(p2.x, p2.y); this.ctx.stroke(); } }
+    });
+    requestAnimationFrame(() => this.animate());
+  }
+}
+const heroCanvas = document.getElementById('hero-canvas');
+if (heroCanvas) new ParticleSystem(heroCanvas);
+
+// Counters
+function initCounters() {
+  const counters = document.querySelectorAll('.counter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target; const target = parseInt(el.getAttribute('data-target')); let current = 0; const step = target / 60;
+        const update = () => { current += step; if (current < target) { el.textContent = Math.floor(current); requestAnimationFrame(update); } else { el.textContent = target; } };
+        update(); observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => observer.observe(c));
+}
+
+// Swiper Sliders
+function initPageSliders(page) {
+  document.querySelectorAll('.recent-projects-slider').forEach(slider => {
+    if (slider.dataset.init === 'true') return;
+    if (page && !slider.closest('#page-' + page) && !slider.closest('#page-home')) return;
+    new Swiper(slider, {
+      slidesPerView: 1, spaceBetween: 24, loop: true, autoplay: { delay: 4000, disableOnInteraction: false },
+      navigation: { nextEl: slider.querySelector('.swiper-button-next'), prevEl: slider.querySelector('.swiper-button-prev') },
+      pagination: { el: slider.querySelector('.swiper-pagination'), clickable: true },
+      breakpoints: { 640: { slidesPerView: 2 }, 992: { slidesPerView: 3 }, 1200: { slidesPerView: 3 } }
+    });
+    slider.dataset.init = 'true';
+  });
+  document.querySelectorAll('.testi-slider').forEach(slider => {
+    if (slider.dataset.init === 'true') return;
+    new Swiper(slider, { slidesPerView: 1, spaceBetween: 30, loop: true, autoplay: { delay: 5000, disableOnInteraction: false }, pagination: { el: slider.querySelector('.swiper-pagination'), clickable: true } });
+    slider.dataset.init = 'true';
+  });
+}
+
+// Filters
+document.querySelectorAll('.project-filter button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.getAttribute('data-filter'); const parent = btn.parentElement;
+    parent.querySelectorAll('button').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+    const grid = parent.nextElementSibling;
+    if (!grid) return;
+    grid.querySelectorAll('.project-item, .gallery-filter-item, .video-item, .product-item').forEach(item => {
+      const cat = item.getAttribute('data-cat');
+      if (filter === 'all' || cat === filter) { item.style.display = ''; setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50); }
+      else { item.style.opacity = '0'; item.style.transform = 'scale(0.9)'; setTimeout(() => { item.style.display = 'none'; }, 300); }
+    });
+  });
+});
+
+// Project Popup Data
+const projectData = {
+  1: { title: 'Luxury Residential Pool', cat: 'Swimming Pool', loc: 'Gulshan, Dhaka', year: '2024', desc: 'A stunning residential infinity pool with premium glass tile finishing, automated filtration system, LED mood lighting, and integrated spa jets. The project included custom stonework and a wooden deck lounge area.' },
+  2: { title: 'Plaza Centerpiece Fountain', cat: 'Water Fountain', loc: 'Chittagong', year: '2024', desc: 'An architectural centerpiece fountain featuring multi-tier water display, programmable LED lighting, and a custom-designed basin. The fountain serves as the signature attraction of the commercial plaza.' },
+  3: { title: 'Musical Dancing Fountain', cat: 'Musical Fountain', loc: "Cox's Bazar", year: '2023', desc: 'A spectacular musical dancing fountain with 120 water nozzles, RGB LED lighting, and synchronized music system. Programmable shows attract thousands of visitors nightly.' },
+  4: { title: 'Premium Jacuzzi Suite', cat: 'Jacuzzi', loc: 'Banani, Dhaka', year: '2024', desc: 'A luxury Jacuzzi installation with hydrotherapy jets, chromotherapy lighting, and premium acrylic shell. Includes integrated sound system and automated temperature control.' },
+  5: { title: 'Wellness Spa Center', cat: 'Steam & Sauna', loc: 'Dhanmondi, Dhaka', year: '2023', desc: 'Complete wellness center featuring Finnish sauna, Turkish steam room, and relaxation lounge. Premium cedar wood construction with digital control systems.' },
+  6: { title: 'Family Water Park', cat: 'Water Park', loc: 'Gazipur', year: '2023', desc: 'A complete family water park with wave pool, water slides, splash pad, and children\'s play area. Includes full water treatment plant and safety systems.' },
+  7: { title: 'Koi Pond & Vertical Garden', cat: 'Landscape', loc: 'Uttara, Dhaka', year: '2024', desc: 'A serene landscape featuring a Koi pond with bio-filtration, vertical garden wall, decorative waterfalls, and ambient landscape lighting.' },
+  8: { title: 'Hotel Infinity Pool', cat: 'Swimming Pool', loc: 'Sylhet', year: '2023', desc: 'A rooftop infinity pool overlooking the city skyline with edge-flow design, premium finishing, and integrated bar. Features heated water and automated pool cover.' },
+  9: { title: 'Garden Waterfall Feature', cat: 'Water Fountain', loc: 'Comilla', year: '2024', desc: 'A natural-looking garden waterfall with recirculating system, integrated pond, and landscape lighting. Creates a peaceful ambiance in the residential garden.' },
+  10: { title: 'Shopping Mall Fountain Show', cat: 'Musical Fountain', loc: 'Dhaka', year: '2024', desc: 'An indoor musical fountain installation for a shopping mall atrium. Features 80 programmable nozzles, LED lighting, and weekend shows synchronized to music.' },
+  11: { title: 'Wave Pool Adventure', cat: 'Water Park', loc: 'Khulna', year: '2023', desc: 'A large wave pool with pneumatic wave generation system, capable of producing 8 wave patterns. Includes beach-style entry and safety monitoring systems.' },
+  12: { title: 'Resort Vertical Garden', cat: 'Landscape', loc: 'Bogra', year: '2024', desc: 'A massive vertical garden installation covering 2000 sq ft of resort wall. Automated irrigation, drip system, and integrated lighting create a stunning living facade.' }
+};
+const projectPopup = document.getElementById('projectPopup');
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('.project-card');
+  if (card) {
+    e.preventDefault();
+    const id = card.getAttribute('data-project');
+    const data = projectData[id];
+    if (data) {
+      const img = card.querySelector('img');
+      document.getElementById('ppImg').src = img.src;
+      document.getElementById('ppCat').textContent = data.cat;
+      document.getElementById('ppTitle').textContent = data.title;
+      document.getElementById('ppDesc').textContent = data.desc;
+      document.getElementById('ppLoc').textContent = data.loc;
+      document.getElementById('ppYear').textContent = data.year;
+      document.getElementById('ppCategory').textContent = data.cat;
+      projectPopup.classList.add('show'); document.body.style.overflow = 'hidden';
+    }
+  }
+});
+document.getElementById('ppClose').addEventListener('click', () => { projectPopup.classList.remove('show'); document.body.style.overflow = ''; });
+projectPopup.addEventListener('click', (e) => { if (e.target === projectPopup) { projectPopup.classList.remove('show'); document.body.style.overflow = ''; } });
+
+// Gallery Lightbox
+const lightbox = document.getElementById('lightbox');
+let currentLbIndex = 0; let currentLbItems = [];
+document.addEventListener('click', (e) => {
+  const item = e.target.closest('.gallery-item');
+  if (item) {
+    e.preventDefault();
+    const visibleItems = Array.from(document.querySelectorAll('.gallery-item')).filter(g => g.style.display !== 'none');
+    currentLbItems = visibleItems; currentLbIndex = visibleItems.indexOf(item); showLightbox();
+  }
+});
+function showLightbox() {
+  const item = currentLbItems[currentLbIndex]; const img = item.querySelector('img'); const cat = item.querySelector('.gi-cat');
+  document.getElementById('lbImg').src = img.src; document.getElementById('lbCaption').textContent = cat ? cat.textContent : '';
+  lightbox.classList.add('show'); document.body.style.overflow = 'hidden';
+}
+document.getElementById('lbClose').addEventListener('click', () => { lightbox.classList.remove('show'); document.body.style.overflow = ''; });
+document.getElementById('lbPrev').addEventListener('click', () => { currentLbIndex = (currentLbIndex - 1 + currentLbItems.length) % currentLbItems.length; showLightbox(); });
+document.getElementById('lbNext').addEventListener('click', () => { currentLbIndex = (currentLbIndex + 1) % currentLbItems.length; showLightbox(); });
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) { lightbox.classList.remove('show'); document.body.style.overflow = ''; } });
+
+// Video Modal
+const videoModal = document.getElementById('videoModal'); const vmFrame = document.getElementById('vmFrame');
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('.video-card');
+  if (card) {
+    e.preventDefault();
+    const src = card.getAttribute('data-video'); const type = card.getAttribute('data-type'); let html = '';
+    if (type === 'local') html = `<video src="${src}" controls autoplay style="width:100%;height:100%;object-fit:contain"></video>`;
+    else if (type === 'youtube') html = `<iframe src="${src}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    else if (type === 'facebook') html = `<iframe src="${src}" allowfullscreen style="border:none"></iframe>`;
+    vmFrame.innerHTML = html; videoModal.classList.add('show'); document.body.style.overflow = 'hidden';
+  }
+});
+document.getElementById('vmClose').addEventListener('click', () => { videoModal.classList.remove('show'); vmFrame.innerHTML = ''; document.body.style.overflow = ''; });
+videoModal.addEventListener('click', (e) => { if (e.target === videoModal) { videoModal.classList.remove('show'); vmFrame.innerHTML = ''; document.body.style.overflow = ''; } });
+
+// Forms
+document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you! Your message has been sent. We will contact you within 24 hours.'); e.target.reset(); });
+document.getElementById('quoteForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you! Your quote request has been received. Our team will respond shortly.'); e.target.reset(); });
+
+// ESC Key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    lightbox.classList.remove('show'); videoModal.classList.remove('show'); projectPopup.classList.remove('show'); vmFrame.innerHTML = ''; document.body.style.overflow = ''; closeMobileMenu();
+  }
+});
+</script>
+<script>
+// ✅ নেভবার কন্ট্রোল - সম্পূর্ণ সমাধান
+(function() {
+    const navbar = document.getElementById('navbar');
+    if (!navbar) return;
+
+    // ফাংশন: নেভবার আপডেট করুন
+    function updateNavbar() {
+        const activePage = document.querySelector('.page.active');
+        const pageId = activePage ? activePage.id : 'home';
+        const isScrolled = window.scrollY > 50;
+
+        // স্ক্রল ক্লাস
+        if (isScrolled) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        // হোম পেজে ট্রান্সপারেন্ট, অন্য পেজে ডার্ক ব্যাকগ্রাউন্ড
+        if (pageId === 'home' && !isScrolled) {
+            navbar.classList.remove('dark-nav');
+        } else {
+            navbar.classList.add('dark-nav');
+        }
+
+        // Active লিংক আপডেট
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // ইভেন্ট লিসেনার
+    window.addEventListener('scroll', updateNavbar);
+    
+    // পেজ নেভিগেশন
+    document.querySelectorAll('[data-page]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetPage = this.getAttribute('data-page');
+            
+            // পেজ সুইচ
+            document.querySelectorAll('.page').forEach(function(page) {
+                page.classList.remove('active');
+            });
+            const target = document.getElementById(targetPage);
+            if (target) {
+                target.classList.add('active');
+            }
+            
+            // টপে স্ক্রল
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // নেভবার আপডেট
+            setTimeout(updateNavbar, 100);
+
+            // মোবাইল মেনু বন্ধ
+            closeMobileMenu();
+        });
+    });
+
+    // মোবাইল মেনু
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const menuOverlay = document.querySelector('.menu-overlay');
+    const mmClose = document.querySelector('.mm-close');
+
+    function openMobileMenu() {
+        if (mobileMenu) mobileMenu.classList.add('open');
+        if (menuOverlay) menuOverlay.classList.add('show');
+        document.body.classList.add('no-scroll');
+    }
+
+    function closeMobileMenu() {
+        if (mobileMenu) mobileMenu.classList.remove('open');
+        if (menuOverlay) menuOverlay.classList.remove('show');
+        document.body.classList.remove('no-scroll');
+    }
+
+    if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+    if (mmClose) mmClose.addEventListener('click', closeMobileMenu);
+    if (menuOverlay) menuOverlay.addEventListener('click', closeMobileMenu);
+
+    // ইনিশিয়াল রান
+    updateNavbar();
+
+    // DOM রেডি
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateNavbar);
+    }
+})();
+</script>
+NAVBAR<script>
+(function(){
+  const navbar=document.getElementById('navbar');
+  if(!navbar)return;
+  function update(){
+    const p=document.querySelector('.page.active');
+    const id=p?p.id:'home';
+    const s=window.scrollY>50;
+    s?navbar.classList.add('scrolled'):navbar.classList.remove('scrolled');
+    (id==='home'&&!s)?navbar.classList.remove('dark-nav'):navbar.classList.add('dark-nav');
+    document.querySelectorAll('.nav-links a,.mobile-menu a').forEach(function(l){
+      l.classList.remove('active');
+      if(l.getAttribute('data-page')===id)l.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll',update);
+  document.querySelectorAll('[data-page]').forEach(function(l){
+    l.addEventListener('click',function(e){
+      e.preventDefault();
+      var t=this.getAttribute('data-page');
+      document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+      var el=document.getElementById(t);if(el)el.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+      setTimeout(update,100);
+      var mm=document.getElementById('mobileMenu');if(mm)mm.classList.remove('open');
+      var mo=document.getElementById('menuOverlay');if(mo)mo.classList.remove('show');
+      document.body.classList.remove('no-scroll');
+    });
+  });
+  update();
+})();
+</script></body>
+</html>
